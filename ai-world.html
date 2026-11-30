@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI World · Yesha Thompson</title>
+<meta name="description" content="Yesha Thompson builds websites with AI that convert and are fast: Claude Code, Codex and Manus AI with Next.js, WordPress, Vercel and Railway.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23D9BCD6'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%230b0b0b'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE dark, techy, calm; personal brand kept through name, fonts, lavender + blue
+   IDEA the page is an AI coding workspace: sidebar of files, career as a git log, case study as a diff, workflow as a deploy run
+   PICTURE hero prompt that types itself and "builds" a preview; git graph with an AI branch merging in
+   COLOUR near-black #0d0b0f, panels #141116, cream text, lavender #D9BCD6 accent, blue #38B6FF only as cursor/dot
+   TYPE Bricolage Grotesque headings, DM Sans text, DM Mono for code
+   LAYOUT laptop: sticky file sidebar + main column; phone: sidebar becomes a sticky tab strip */
+:root{color-scheme:dark;--bg:#0d0b0f;--p1:#141116;--p2:#1a171d;--line:rgba(255,248,231,.09);--line2:rgba(255,248,231,.16);--ink:#FFF8E7;--mute:#a59ca9;--dim:#6c6370;--lav:#D9BCD6;--lav2:#b996b5;--blue:#38B6FF;--fh:"Bricolage Grotesque",system-ui,sans-serif;--fb:"DM Sans",system-ui,sans-serif;--fm:"DM Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,248,231,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+h1,h2,h3{font-family:var(--fh);font-weight:800;letter-spacing:-.04em;line-height:1;margin:0}
+h2{font-size:clamp(34px,4.4vw,58px);margin-bottom:14px}
+h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+code,.m{font-family:var(--fm)}
+.lav{color:var(--lav)}.dot{color:var(--blue)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(217,188,214,.09),transparent 65%);pointer-events:none;left:-999px;top:-999px;transform:translate(-50%,-50%);z-index:0}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(2.5vw,16px);border-bottom:1px solid var(--line);background:rgba(13,11,15,.82);backdrop-filter:blur(14px)}
+.logo{font:800 22px var(--fh);letter-spacing:-.05em;text-decoration:none}
+.sess{font:400 12.5px var(--fm);color:var(--mute);display:flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lav);box-shadow:0 0 10px var(--lav);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{50%{opacity:.35}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:12px;background:var(--lav);color:#0d0b0f;font:600 14.5px var(--fb);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:box-shadow .3s,transform .3s var(--ease)}
+.btn:hover{box-shadow:0 0 0 5px rgba(217,188,214,.15),0 8px 30px rgba(217,188,214,.25);transform:translateY(-1px)}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.gh:hover{border-color:var(--lav)}
+.back{font:500 14px var(--fb);color:var(--mute);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--lav)}
+@media(max-width:700px){.back{display:none}}
+/* shell */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1400px;margin:0 auto;position:relative;z-index:1}
+aside{position:sticky;top:57px;height:calc(100svh - 57px);border-right:1px solid var(--line);padding:22px 14px;font:13.5px/1 var(--fm);display:flex;flex-direction:column;gap:2px}
+aside .hd{color:var(--dim);font-size:11.5px;letter-spacing:.1em;margin:0 10px 10px}
+aside a{flex:none;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--mute);transition:background .2s,color .2s}
+aside a i{font-style:normal;width:16px;color:var(--dim);font-size:12px}
+aside a:hover{background:var(--p1);color:var(--ink)}
+aside a.on{background:var(--p2);color:var(--ink);box-shadow:inset 2px 0 0 var(--lav)}
+aside a.on i{color:var(--lav)}
+aside .foot{margin-top:auto;padding:12px 10px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.7}
+aside .foot b{color:var(--lav);font-weight:500}
+main{padding:0 clamp(16px,4vw,64px) 60px}
+section{padding-block:clamp(44px,5.5vw,76px);border-bottom:1px solid var(--line)}
+.fn{font:400 13px var(--fm);color:var(--dim);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.fn b{color:var(--lav);font-weight:400}
+.fn::after{content:"";flex:1;height:1px;background:var(--line)}
+.intro{color:var(--mute);font-size:17px;max-width:56ch;margin-bottom:24px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+/* hero */
+.hero{padding-top:clamp(36px,4.5vw,60px)}
+.cmd{font:400 14px var(--fm);color:var(--mute);margin-bottom:22px}
+.cmd b{color:var(--lav);font-weight:400}
+h1{font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.05em;max-width:17ch}
+h1 .g{background:linear-gradient(90deg,var(--lav),#f3e3f1 50%,var(--lav2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.caret{display:inline-block;width:.07em;height:.78em;background:var(--blue);vertical-align:-.04em;margin-left:4px;animation:bk 1s steps(1) infinite}
+@keyframes bk{50%{opacity:0}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.hl{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:50ch;margin-top:22px}
+.hl b{color:var(--ink);font-weight:500}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.kv{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--p1),rgba(20,17,22,.6));font:14px/1 var(--fm);overflow:hidden}
+.kv .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line)}
+.kv .row:last-child{border-bottom:0}
+.kv .k{color:var(--mute)}
+.kv .v{font:800 clamp(30px,3.4vw,44px)/1 var(--fh);letter-spacing:-.04em;white-space:nowrap}
+.kv .v small{font:400 14px var(--fm);color:var(--lav);letter-spacing:0;margin-left:6px}
+.kv .v.soft{font:500 20px var(--fm);letter-spacing:0;color:var(--mute)}
+.kv .v.soft sup{color:var(--lav)}
+.fnote{padding:10px 20px 14px;font:12px/1.5 var(--fm);color:var(--dim)}
+/* build preview */
+.build{margin-top:clamp(40px,5vw,64px);border:1px solid var(--line2);border-radius:18px;background:var(--p1);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(217,188,214,.04)}
+.wb{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font:12.5px var(--fm);color:var(--dim)}
+.wb i{width:10px;height:10px;border-radius:50%;background:#2a252d}
+.wb span{margin-left:8px}
+.wb em{margin-left:auto;font-style:normal;color:var(--lav)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#bt{padding:18px;font:13px/1.85 var(--fm);white-space:pre-wrap;overflow-wrap:anywhere;min-height:300px;border-right:1px solid var(--line)}
+.c1{color:var(--lav)}.c2{color:var(--dim)}.c3{color:var(--blue)}
+.pv{padding:18px;display:grid;gap:10px;align-content:start;background:radial-gradient(circle at 70% 0,rgba(217,188,214,.07),transparent 60%)}
+.pv .blk{border-radius:10px;background:var(--p2);border:1px solid var(--line);opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.pv .blk.on{opacity:1;transform:none}
+.pv .nav{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:12px var(--fm);color:var(--mute)}
+.pv .hero2{padding:22px 16px}
+.pv .hero2 b{display:block;font:800 clamp(20px,2vw,26px)/1.05 var(--fh);letter-spacing:-.04em;margin-bottom:8px}
+.pv .hero2 span{display:inline-block;margin-top:10px;background:var(--lav);color:#0d0b0f;border-radius:8px;padding:6px 12px;font:600 12px var(--fb)}
+.pv .bar{height:9px;border-radius:9px;background:rgba(255,248,231,.08);margin-top:6px}
+.pv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pv .cols div{height:70px}
+/* git log */
+.git{border:1px solid var(--line);border-radius:18px;background:var(--p1);padding:10px 0;font-family:var(--fm)}
+.cm{display:grid;grid-template-columns:70px 80px minmax(0,1fr);gap:16px;padding:12px 22px;align-items:start;position:relative}
+.cm+.cm{border-top:1px solid var(--line)}
+.gr{position:relative;height:100%;min-height:50px}
+.gr::before{content:"";position:absolute;left:14px;top:-17px;bottom:-17px;width:2px;background:var(--line2)}
+.cm:first-child .gr::before{top:14px}
+.cm:last-child .gr::before{bottom:auto;height:30px}
+.gr i{position:absolute;left:8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+.cm.ai .gr::after{content:"";position:absolute;left:40px;top:-17px;bottom:-17px;width:2px;background:var(--lav)}
+.cm.ai.first .gr::after{top:12px}
+.cm.ai .gr i{left:34px;border-color:var(--lav);background:var(--lav);box-shadow:0 0 12px var(--lav)}
+.cm.merge .gr::after{bottom:auto;height:28px}
+.cm.merge .gr b{position:absolute;left:14px;top:10px;width:28px;height:2px;background:var(--lav)}
+.cm .h{font-size:13px;color:var(--blue)}
+.cm .h small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.cm .msg{font-family:var(--fb)}
+.cm .msg b{font:800 clamp(20px,1.9vw,24px)/1.15 var(--fh);letter-spacing:-.03em;display:block;color:var(--ink)}
+.cm.ai .msg b{color:var(--lav)}
+.cm .msg b em{font:400 11.5px var(--fm);font-style:normal;letter-spacing:0;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:2px 7px;margin-right:10px;vertical-align:5px}
+.cm.ai .msg b em{color:var(--lav);border-color:rgba(217,188,214,.35)}
+.cm .msg p{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font:400 12px var(--fm);padding:3px 9px;border-radius:6px;background:rgba(255,248,231,.04);color:var(--dim)}
+.cm.ai .tg span{background:rgba(217,188,214,.08);color:var(--lav2)}
+.speed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.sp{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--p1)}
+.sp .t{display:flex;justify-content:space-between;font:13px var(--fm);color:var(--mute);margin-bottom:12px}
+.sp .t b{font:800 22px var(--fh);color:var(--ink);letter-spacing:-.03em}
+.sp .tr{height:6px;border-radius:6px;background:rgba(255,248,231,.07);position:relative;overflow:hidden}
+.sp .tr i{position:absolute;inset:0;width:30%;border-radius:6px;background:var(--mute);animation:slide 8s linear infinite}
+.sp.now{border-color:rgba(217,188,214,.35)}
+.sp.now .t b{color:var(--lav)}
+.sp.now .tr i{background:linear-gradient(90deg,transparent,var(--lav));animation-duration:1.6s}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv{position:relative;padding:26px;border-radius:20px;background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),border-color .3s}
+.sv::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--x,50%) var(--y,0%),rgba(217,188,214,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.sv:hover{transform:translateY(-6px);border-color:rgba(217,188,214,.35)}
+.sv:hover::before{opacity:1}
+.sv>*{position:relative}
+.sv .top2{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.sv .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(217,188,214,.1);border:1px solid rgba(217,188,214,.22);transition:background .3s,transform .45s var(--ease)}
+.sv:hover .ico{background:var(--lav);transform:rotate(-6deg)}
+.sv .ico svg{width:24px;height:24px;fill:none;stroke:var(--lav);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.sv:hover .ico svg{stroke:#0d0b0f}
+.sv .num{font:400 12.5px var(--fm);color:var(--dim)}
+.sv h3{font-size:21px}
+.sv p{color:var(--mute);font-size:15px;margin:4px 0 18px}
+.sv code{margin-top:auto;align-self:flex-start;font-size:12px;color:var(--lav);background:rgba(217,188,214,.08);border-radius:7px;padding:4px 9px}
+.sv.feat{grid-column:span 2;background:radial-gradient(ellipse at 100% 0,rgba(217,188,214,.16),transparent 60%),linear-gradient(180deg,var(--p2),var(--p1));border-color:rgba(217,188,214,.25)}
+.sv.feat h3{font-size:clamp(26px,2.6vw,34px)}
+.sv.feat p{font-size:16px;max-width:52ch}
+.sv.feat .pts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sv.feat .pts span{font:13px var(--fm);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 11px}
+/* playground */
+.pg{border:1px solid var(--line2);border-radius:18px;background:var(--p1);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{font:13px var(--fm);color:var(--mute);background:none;border:0;border-right:1px solid var(--line);padding:13px 18px;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:inset 0 2px 0 var(--lav)}
+.pane{padding:22px}
+.pane[hidden]{display:none}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.cons{background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.log{flex:1;min-height:210px;max-height:270px;overflow:auto;padding:14px;font:12.5px/1.75 var(--fm);white-space:pre-wrap;overflow-wrap:anywhere}
+.inrow{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.inrow span{font:14px var(--fm);color:var(--lav);align-self:center;padding-left:4px}
+.inrow input{flex:1;background:transparent;border:0;color:var(--ink);font:16px var(--fm);padding:8px 6px}
+.inrow input:focus{outline:none}
+.inrow:focus-within{box-shadow:inset 0 0 0 1px var(--lav)}
+.inrow button{background:var(--lav);border:0;border-radius:9px;padding:0 14px;font:600 13.5px var(--fb);cursor:pointer;color:#0d0b0f}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.q{font:12.5px var(--fm);background:transparent;color:var(--mute);border:1px solid var(--line2);border-radius:8px;padding:7px 11px;cursor:pointer;transition:all .2s}
+.q:hover{border-color:var(--lav);color:var(--lav)}
+.br{border-radius:14px;overflow:hidden;background:#fffdf7;color:#1d1a17;display:flex;flex-direction:column;border:1px solid var(--line2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#efe9dc;font:12px var(--fm);color:#6c6370}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#d6cfc1}
+.bbar span{margin-left:6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dep{color:#7a5576;opacity:0;transition:opacity .3s;white-space:nowrap}
+.dep.on{opacity:1}
+.site{--sb:#fffdf7;--si:#1d1a17;--sa:#1d1a17;background:var(--sb);color:var(--si);flex:1;padding:20px;transition:background .5s,color .5s;position:relative;overflow:hidden}
+.site.dark{--sb:#141116;--si:#FFF8E7;--sa:#D9BCD6}
+.site.flash::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(217,188,214,.5) 50%,transparent 70%);animation:sw .8s ease forwards}
+@keyframes sw{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.snav{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-bottom:20px;gap:8px;flex-wrap:wrap}
+.site h4{font:800 clamp(21px,2vw,27px)/1.02 var(--fh);letter-spacing:-.04em;margin:0 0 8px}
+.site p{font-size:13.5px;opacity:.75}
+.ban{background:#1d1a17;color:#FFF8E7;font:600 12px var(--fb);text-align:center;padding:6px;margin:-20px -20px 16px;display:none}
+.site.dark .ban{background:#D9BCD6;color:#141116}
+.ban.on{display:block}
+.sbtn{display:inline-block;background:var(--sa);color:var(--sb);border-radius:9px;padding:8px 14px;font:600 12.5px var(--fb);transition:background .5s}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px}
+.scards div{border-radius:10px;padding:10px;font-size:12px;background:color-mix(in srgb,var(--si) 6%,transparent)}
+.scards b{display:block;font-size:13px}
+.pop{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.two p{color:var(--mute)}
+.mock{position:relative;height:250px;border-radius:14px;background:#fffdf7;cursor:crosshair;overflow:hidden;user-select:none;touch-action:none}
+.mock .k{position:absolute;background:#ece5d6;border-radius:7px}
+.pn{position:absolute;width:28px;height:28px;margin:-28px 0 0 -4px;border-radius:50% 50% 50% 0;background:#0d0b0f;color:var(--lav);display:grid;place-items:center;font:500 12px var(--fm);cursor:grab;box-shadow:0 6px 14px rgba(0,0,0,.3);animation:drop .45s var(--ease)}
+@keyframes drop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+.pn>span{display:block}
+.pn .bub{position:absolute;left:34px;top:-2px;width:max-content;max-width:190px;background:#0d0b0f;color:#FFF8E7;font:500 12.5px/1.35 var(--fb);padding:7px 10px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:normal;overflow-wrap:anywhere;pointer-events:none;z-index:2}
+.pn.lft .bub{left:auto;right:34px}
+.pn.act{background:var(--lav);color:#0d0b0f;z-index:3}
+.pn.act .bub{outline:1.5px solid var(--lav)}
+.clist{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:250px;overflow:auto}
+.clist li{display:flex;gap:8px;align-items:center}
+.clist b{font:500 12px var(--fm);color:var(--lav);width:22px;flex:none}
+.clist input{flex:1;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;font:16px var(--fb);background:var(--bg);color:var(--ink)}
+.clist input:focus{outline:none;border-color:var(--lav)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;margin-bottom:14px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:7px;font:13px var(--fm);cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--lav);color:#0d0b0f}
+.perm{list-style:none;padding:0;margin:0;font:14px var(--fm);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.perm li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);transition:opacity .3s}
+.perm li:last-child{border-bottom:0}
+.perm em{font-style:normal;color:var(--lav)}
+.perm li.lock{opacity:.4}
+.perm li.lock em{color:var(--mute)}
+.dial{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dial .clk{font:800 clamp(64px,8vw,110px)/.9 var(--fh);letter-spacing:-.06em;font-variant-numeric:tabular-nums;min-width:3.2ch}
+.dial .clk small{font:400 16px var(--fm);color:var(--lav);letter-spacing:0}
+.hbar{flex:1;min-width:220px}
+input[type=range]{width:100%;accent-color:var(--lav);height:28px}
+.stg b{display:block;font:700 22px var(--fh);letter-spacing:-.03em;margin-top:8px}
+.stg span{color:var(--mute)}
+.stg i{font:13px var(--fm);color:var(--lav);font-style:normal}
+/* diff */
+.diff{border:1px solid var(--line);border-radius:18px;background:var(--p1);overflow:hidden;font:13.5px/1.7 var(--fm)}
+.diff .dh{padding:12px 18px;border-bottom:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.diff .dh b{color:var(--ink);font-weight:500}
+.dl{display:grid;grid-template-columns:28px minmax(0,1fr);padding:3px 18px}
+.dl.m{color:var(--dim)}
+.dl.m span{text-decoration:line-through;text-decoration-color:rgba(255,248,231,.25)}
+.dl.p{background:rgba(217,188,214,.07);color:var(--ink)}
+.dl.p::before,.dl.m::before{grid-column:1}
+.dl.m::before{content:"−";color:var(--dim)}
+.dl.p::before{content:"+";color:var(--lav)}
+.dl.c{color:var(--dim)}
+.dl.c::before{content:""}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.steps{border:1px solid var(--line);border-radius:18px;padding:8px 22px}
+.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.st .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:12px;color:transparent;transition:all .4s var(--ease);margin-top:2px}
+.st.on .ck{background:var(--lav);border-color:var(--lav);color:#0d0b0f}
+.st b{font:700 17px var(--fh);letter-spacing:-.02em;display:block}
+.st p{color:var(--mute);font-size:14.5px;margin:4px 0 0}
+.out{display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(217,188,214,.3);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(217,188,214,.06),transparent);font-family:var(--fm)}
+.out .ln{font-size:13px;color:var(--mute);margin-bottom:16px}
+.out .r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line2)}
+.out .r:last-child{border-bottom:0}
+.out .r span{color:var(--mute);font-size:13.5px}
+.out .r b{font:800 clamp(30px,3vw,42px)/1 var(--fh);letter-spacing:-.04em;color:var(--lav);white-space:nowrap}
+/* deploy run */
+.run{border:1px solid var(--line);border-radius:18px;background:var(--p1);padding:22px}
+.run .rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:13px var(--fm);color:var(--mute);margin-bottom:18px}
+.run .rh b{color:var(--lav);font-weight:400}
+.jobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.job{border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;overflow:hidden;background:var(--bg)}
+.job b{display:block;font:700 16px var(--fh);letter-spacing:-.02em;margin-top:10px}
+.job span{font:12px var(--fm);color:var(--dim)}
+.job .s{font:12px var(--fm);color:var(--dim);display:flex;align-items:center;gap:6px}
+.job .s::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--dim)}
+.job.go .s{color:var(--blue)}
+.job.go .s::before{border-color:var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
+.job.ok{border-color:rgba(217,188,214,.35)}
+.job.ok .s{color:var(--lav)}
+.job.ok .s::before{background:var(--lav);border-color:var(--lav)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.job.go::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:sc 1s linear infinite}
+@keyframes sc{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.flow{border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(217,188,214,.08),transparent 60%),var(--p1);padding:clamp(22px,3vw,40px);overflow:hidden}
+.fl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(24px,.5fr) minmax(0,1fr) minmax(24px,.5fr) minmax(0,1fr) minmax(24px,.5fr) minmax(0,1fr);align-items:center}
+.fork{display:grid;gap:12px}
+.nd2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;border-radius:18px;border:1px solid var(--line);background:var(--bg);transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.nd2 .orb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--p2);border:1px solid var(--line2);margin-bottom:8px;transition:background .4s,box-shadow .4s}
+.nd2 svg{width:24px;height:24px;fill:none;stroke:var(--mute);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.nd2 b{font:700 16px var(--fh);letter-spacing:-.02em}
+.nd2 small{font:12px var(--fm);color:var(--dim)}
+.nd2.on{border-color:rgba(217,188,214,.5);box-shadow:0 0 40px rgba(217,188,214,.12);transform:translateY(-4px)}
+.nd2.on .orb{background:var(--lav);box-shadow:0 0 24px rgba(217,188,214,.5)}
+.nd2.on svg{stroke:#0d0b0f}
+.nd2.live.on{border-color:var(--blue);box-shadow:0 0 40px rgba(56,182,255,.18)}
+.nd2.live.on .orb{background:var(--blue);box-shadow:0 0 24px rgba(56,182,255,.5)}
+.wire{position:relative;height:2px;background:var(--line2);display:block}
+.wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--lav);box-shadow:0 0 12px var(--lav);opacity:0}
+.wire.go::after{animation:pkt .9s var(--ease) forwards}
+@keyframes pkt{0%{left:0;opacity:1}100%{left:calc(100% - 10px);opacity:1}}
+.wire.done{background:linear-gradient(90deg,var(--lav),var(--lav2))}
+.tick{margin-top:22px;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:13.5px var(--fm);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.fl-row{grid-template-columns:minmax(0,1fr);justify-items:stretch}.wire{width:2px;height:28px;justify-self:center}.wire::after{left:-4px!important;top:0}.wire.go::after{animation:pktv .9s var(--ease) forwards}.fork{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes pktv{0%{top:0;opacity:1}100%{top:calc(100% - 10px);opacity:1}}
+@media(max-width:600px){.sv.feat{grid-column:auto}}
+/* stack json */
+.sgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+pre{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--p1);padding:22px;font:13.5px/1.85 var(--fm);overflow-x:auto;color:var(--mute)}
+pre .k{color:var(--ink)}pre .s{color:var(--lav)}
+.news{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.nw{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:15px 20px;border-bottom:1px solid var(--line);transition:background .25s}
+.nw:last-child{border-bottom:0}
+.nw:hover{background:var(--p1)}
+.nw code{color:var(--lav);font-size:13px}
+.nw span{color:var(--mute);font-size:14.5px}
+.stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grp{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--p1);transition:border-color .3s,transform .4s var(--ease)}
+.grp:hover{border-color:var(--line2);transform:translateY(-3px)}
+.grp .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:500 13px var(--fm);color:var(--mute)}
+.grp .gh i{font-style:normal;font-size:11.5px;color:#0d0b0f;background:var(--lav);border-radius:6px;padding:2px 8px}
+.chs{display:flex;flex-wrap:wrap;gap:7px}
+.chs span{font:600 15px var(--fb);padding:7px 12px;border-radius:10px;background:var(--p2);border:1px solid var(--line);transition:border-color .2s,color .2s}
+.chs span:hover{border-color:var(--lav);color:var(--lav)}
+.grp.ai{grid-row:span 1;background:radial-gradient(ellipse at 100% 0,rgba(217,188,214,.16),transparent 65%),var(--p1);border-color:rgba(217,188,214,.3)}
+.grp.ai .chs span{background:rgba(217,188,214,.1);border-color:rgba(217,188,214,.28);color:var(--lav)}
+.xh{margin:44px 0 16px;font-size:22px}
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.x{position:relative;border-radius:16px;padding:18px 20px;border:1px dashed var(--line2);transition:border-color .3s,background .3s}
+.x:hover{border-color:var(--lav);background:var(--p1)}
+.x b{display:block;font:700 17px var(--fh);letter-spacing:-.02em;margin-bottom:4px}
+.x p{color:var(--mute);font-size:14.5px;margin:0}
+.nw2{position:absolute;top:16px;right:16px;font:11px var(--fm);color:var(--lav);display:flex;align-items:center;gap:6px}
+.nw2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lav);animation:pulse 1.6s infinite}
+@media(max-width:1000px){.stk,.xp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stk,.xp{grid-template-columns:minmax(0,1fr)}.chs span{font-size:14px}}
+/* contact */
+.ctc{border:1px solid var(--line2);border-radius:22px;padding:clamp(28px,5vw,64px);background:radial-gradient(ellipse at 20% 0,rgba(217,188,214,.12),transparent 55%),var(--p1)}
+.ctc h2{font-size:clamp(40px,6vw,84px);max-width:13ch}
+.ctc p{color:var(--mute);font-size:17px;max-width:52ch;margin-top:16px}
+form.term{margin-top:26px;border:1px solid var(--line2);border-radius:14px;background:var(--bg);font-family:var(--fm);overflow:hidden}
+form.term label{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+form.term label:focus-within{color:var(--lav)}
+form.term input{background:transparent;border:0;color:var(--ink);font:16px var(--fm);padding:4px 0;width:100%}
+form.term input:focus{outline:none}
+form.term .fr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+form.term .fr span{font-size:12.5px;color:var(--dim)}
+.ty{padding:12px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--lav)}
+.ty a{color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:30px;font:13px var(--fm);color:var(--dim)}
+footer a{text-decoration:none;color:var(--mute)}
+@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:57px;height:auto;flex-direction:row;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:rgba(13,11,15,.9);backdrop-filter:blur(12px);z-index:20}aside .hd,aside .foot{display:none}aside a{white-space:nowrap}.hgrid,.cgrid,.sgrid,.two{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.bgrid,.pd{grid-template-columns:minmax(0,1fr)}#bt{border-right:0;border-bottom:1px solid var(--line);min-height:250px}.svc,.speed{grid-template-columns:minmax(0,1fr)}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.cm{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 16px}.cm .h{grid-column:2}.cm .gr{grid-row:span 2}.sess{display:none}.logo{margin-right:auto}.nw{grid-template-columns:minmax(0,1fr);gap:2px}form.term label{grid-template-columns:minmax(0,1fr);gap:2px}.scards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<div class="top">
+  <a class="logo" href="index.html" aria-label="Back to portfolio">yesha<span class="dot">.</span></a>
+  <span class="sess">session: ai-builds · Claude Code · Codex · Manus AI</span>
+  <a class="back" href="index.html">← Portfolio</a>
+  <a class="btn" href="index.html#contact">Start a project</a>
+</div>
+
+<div class="shell">
+  <aside id="side">
+    <div class="hd">EXPLORER</div>
+    <a href="#readme" data-s="readme"><i>#</i>README.md</a>
+    <a href="#history" data-s="history"><i>⎇</i>history.log</a>
+    <a href="#services" data-s="services"><i>{}</i>services.ts</a>
+    <a href="#playground" data-s="playground"><i>▶</i>playground.tsx</a>
+    <a href="#migration" data-s="migration"><i>±</i>migration.diff</a>
+    <a href="#deploy" data-s="deploy"><i>$</i>deploy.sh</a>
+    <a href="#stack" data-s="stack"><i>{}</i>stack.json</a>
+    <a href="#contact" data-s="contact"><i>@</i>contact.sh</a>
+    <div class="foot">Yesha Thompson<br>web developer · <b>AI-first</b><br>7 yrs · remote</div>
+  </aside>
+
+  <main>
+    <section class="hero" id="readme">
+      <div class="cmd">~/yesha <b>$</b> claude "introduce yourself"</div>
+      <h1 id="h1">I build websites <span class="g">with AI</span> that convert and are fast<span class="caret"></span></h1>
+      <div class="hgrid">
+        <div>
+          <p class="hl"><b>7 years building websites. The last 2 working extensively with AI</b>: Claude Code, Codex and Manus AI wired into Next.js, WordPress and the platforms you already use. Secure, quick to launch, and built to turn visitors into customers.</p>
+          <div class="acts"><a class="btn" href="#playground">Open the playground →</a><a class="btn gh" href="#migration">Read the case study</a></div>
+        </div>
+        <div class="kv rv">
+          <div class="row"><span class="k">experience</span><span class="v"><span data-n="7">7</span><small>years</small></span></div>
+          <div class="row"><span class="k">ai_first</span><span class="v"><span data-n="2">2</span><small>years</small></span></div>
+          <div class="row"><span class="k">time_to_launch</span><span class="v soft">from 48h<sup>*</sup></span></div>
+          <div class="fnote">* for smaller sites with content and references ready. Bigger builds get their own timeline.</div>
+        </div>
+      </div>
+      <div class="build rv">
+        <div class="wb"><i></i><i></i><i></i><span>claude — building yourbrand.com</span><em id="bst">● running</em></div>
+        <div class="bgrid">
+          <div id="bt"></div>
+          <div class="pv" id="pv">
+            <div class="blk nav"><span>yourbrand</span><span>shop · blog · events · contact</span></div>
+            <div class="blk hero2"><b>Your headline, written from your brief.</b><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div><span>Get started</span></div>
+            <div class="blk cols" style="background:none;border:0"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+            <div class="blk nav" style="justify-content:center;color:var(--lav)">✓ deployed · SSL · 301s · SEO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="fn"><b>history.log</b> git log --graph --career</div>
+      <h2 class="rv">Seven years of commits. Then an AI branch.</h2>
+      <p class="intro">Five years on the platforms clients use every day. In year six I branched my whole workflow into AI, and it merged back faster.</p>
+      <div class="git rv">
+        <div class="cm"><div class="gr"><i></i></div><div class="h">a1f9e02<small>years 1–2</small></div><div class="msg"><b><em>init</em>WordPress &amp; WooCommerce</b><p>Themes, child themes, page builders, stores.</p><div class="tg"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span></div></div></div>
+        <div class="cm"><div class="gr"><i></i></div><div class="h">7c3d41b<small>years 2–4</small></div><div class="msg"><b><em>feat</em>e-commerce &amp; site builders</b><p>Stores that sell and sites clients can manage.</p><div class="tg"><span>Shopify</span><span>Squarespace</span><span>Wix</span><span>Webflow</span></div></div></div>
+        <div class="cm"><div class="gr"><i></i></div><div class="h">e5b0c88<small>years 4–5</small></div><div class="msg"><b><em>feat</em>CRM, automation &amp; design</b><p>Forms, funnels, email flows and the designs around them.</p><div class="tg"><span>HubSpot</span><span>GHL</span><span>Klaviyo</span><span>Make</span><span>Figma</span><span>Adobe</span></div></div></div>
+        <div class="cm ai first"><div class="gr"><i></i></div><div class="h">9d2ai01<small>year 6</small></div><div class="msg"><b><em>branch</em>ai-first workflow</b><p>Claude Code and Codex in VS Code; Next.js, Vercel and Railway.</p><div class="tg"><span>Claude Code</span><span>Codex</span><span>Next.js</span><span>Vercel</span><span>Railway</span></div></div></div>
+        <div class="cm ai merge"><div class="gr"><b></b><i></i></div><div class="h">f00d777<small>year 7 · now</small></div><div class="msg"><b><em>merge</em>ai-first → main</b><p>Every project now ships with AI in the loop, reviewed by me.</p><div class="tg"><span>Manus AI</span><span>Lovable</span><span>Agent Skills</span><span>MCP</span></div></div></div>
+      </div>
+      <div class="speed rv">
+        <div class="sp"><div class="t"><span>before AI · brief → launch</span><b>weeks</b></div><div class="tr"><i></i></div></div>
+        <div class="sp now"><div class="t"><span>now · references → live</span><b>days</b></div><div class="tr"><i></i></div></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="fn"><b>services.ts</b> export const services</div>
+      <h2 class="rv">What I build with AI.</h2>
+      <p class="intro">From one landing page to a full CMS migration. Each comes with a preview link before it goes live.</p>
+      <div class="svc rv">
+        <div class="sv feat"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><span class="num">01 · most requested</span></div><h3>Claude Code in Next.js</h3><p>A custom Next.js site with Claude built into the workflow. Speed and security are kept by design, and you can make edits yourself just by writing a prompt.</p><div class="pts"><span>secrets server-side</span><span>locked-down APIs</span><span>edge caching</span><span>edit by prompt</span></div><code>claudeCode.nextjs()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="num">02</span></div><h3>WordPress + Claude</h3><p>Theme JSON files made with Claude: strong first mockups in different variations and lights.</p><code>wordpress.fromJSON()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg></span><span class="num">03</span></div><h3>AI products &amp; websites</h3><p>Sites and front ends for AI tools: chat, streaming answers and API integrations.</p><code>ai.products()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="num">04</span></div><h3>Hosting &amp; domains</h3><p>Domain provider, A records, SSL, or moving your site from a CMS to AI.</p><code>dns.point()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></span><span class="num">05</span></div><h3>SEO &amp; CRO for AI search</h3><p>Screaming Frog crawls plus my handmade SEO and CRO sheets, where only implementation is needed.</p><code>seo.audit()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="num">06</span></div><h3>Playbooks &amp; starter kit</h3><p>Developer playbook .md files and a starter kit that teach agents the rules from day one.</p><code>playbook.md</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="num">07</span></div><h3>Click-to-comment feedback</h3><p>Clients pin comments straight onto the page instead of long emails.</p><code>feedback.pin()</code></div>
+        <div class="sv"><div class="top2"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M18 8v6M15 11h6"/></svg></span><span class="num">08</span></div><h3>Half-admin access</h3><p>Owners add products, blogs, news and events without touching design or code.</p><code>roles.owner</code></div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="fn"><b>playground.tsx</b> npm run demo</div>
+      <h2 class="rv">Try what clients get.</h2>
+      <p class="intro">Three tabs, three working features. Nothing here is a screenshot.</p>
+      <div class="pg rv">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" aria-selected="true" data-p="p1">prompt-edit.tsx</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="p2">feedback.tsx</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="p3">roles.ts</button>
+        </div>
+        <div class="pane" id="p1">
+          <div class="pd">
+            <div style="display:flex;flex-direction:column">
+              <div class="cons" style="flex:1"><div class="log" id="log" aria-live="polite"><span class="c2">claude ~/northside-ceramics (main)</span>
+<span class="c1">●</span> Ready. Describe a change to the site.</div>
+                <form class="inrow" id="pf"><span>❯</span><input id="pi" autocomplete="off" placeholder="add a sale banner" aria-label="Prompt"><button type="submit">Run</button></form></div>
+              <div class="qs" id="qs"><button class="q">make it dark mode</button><button class="q">add a sale banner</button><button class="q">add an events section</button><button class="q">rewrite the headline</button><button class="q">reset</button></div>
+            </div>
+            <div class="br"><div class="bbar"><i></i><i></i><i></i><span>northside-ceramics.vercel.app</span><b class="dep" id="dep">● deployed</b></div>
+              <div class="site" id="site"><div class="ban" id="ban">Black Friday · 30% off everything</div><div class="snav"><b>Northside Ceramics</b><span>Shop · About · Contact</span></div><h4 id="sh">Handmade pottery for everyday tables.</h4><p>Small-batch mugs, bowls and plates.</p><span class="sbtn" id="sb">Shop the collection</span><div class="scards" id="scd"><div><b>Mugs</b>From $28</div><div><b>Bowls</b>From $34</div><div><b>Plates</b>From $40</div></div></div></div>
+          </div>
+        </div>
+        <div class="pane" id="p2" hidden>
+          <div class="two">
+            <div class="mock" id="mock"><div class="k" style="left:5%;top:9%;width:24%;height:8%"></div><div class="k" style="left:70%;top:9%;width:25%;height:8%"></div><div class="k" style="left:5%;top:27%;width:58%;height:15%"></div><div class="k" style="left:5%;top:47%;width:40%;height:7%"></div><div class="k" style="left:5%;top:60%;width:17%;height:10%;background:#D9BCD6"></div><div class="k" style="left:5%;top:77%;width:28%;height:17%"></div><div class="k" style="left:36%;top:77%;width:28%;height:17%"></div><div class="k" style="left:67%;top:77%;width:28%;height:17%"></div></div>
+            <div><h3>Click the page to leave a comment.</h3><p>Type below and your comment appears on its pin. Drag pins to move them. No screenshots, no long emails.</p><ul class="clist" id="clist"></ul></div>
+          </div>
+        </div>
+        <div class="pane" id="p3" hidden>
+          <div class="two">
+            <div><div class="seg" id="seg"><button aria-pressed="true" data-r="o">role: owner</button><button aria-pressed="false" data-r="d">role: developer</button></div>
+              <ul class="perm" id="perm"><li data-o="1">products &amp; prices<em>write</em></li><li data-o="1">blogs &amp; news<em>write</em></li><li data-o="1">events<em>write</em></li><li data-o="0">design &amp; code<em>write</em></li><li data-o="0">domain &amp; hosting<em>write</em></li></ul></div>
+            <div><h3>Half-admin access.</h3><p>The people who own the website get a safe editor role. They can add products, blogs, news and events whenever they like, while the design and code stay protected.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="migration">
+      <div class="fn"><b>migration.diff</b> case study</div>
+      <h2 class="rv">Moving a large website using AI.</h2>
+      <p class="intro">A company needed their huge, old WordPress site moved to Next.js and Sanity CMS: every page, blog and form, the same look, much faster, and old security bugs fixed.</p>
+      <div class="diff rv">
+        <div class="dh"><span><b>company-site</b> · wordpress → next.js</span><span>4 files changed</span></div>
+        <div class="dl m"><span>cms: "WordPress (legacy theme, unpatched plugins)"</span></div>
+        <div class="dl p"><span>cms: "Sanity CMS"</span></div>
+        <div class="dl m"><span>framework: "PHP templates"</span></div>
+        <div class="dl p"><span>framework: "Next.js"</span></div>
+        <div class="dl c"><span>forms: "HubSpot"   // kept</span></div>
+        <div class="dl c"><span>design: "unchanged" // same look, rebuilt clean</span></div>
+        <div class="dl p"><span>ai: ["Claude", "ChatGPT"]  // coding, planning, checking data</span></div>
+      </div>
+      <div class="cgrid">
+        <div class="steps rv" id="steps">
+          <div class="st"><span class="ck">✓</span><div><b>Fixed a dangerous security bug</b><p>AI scanned the old code, found the bug and gave the exact safe update without crashing the home page.</p></div></div>
+          <div class="st"><span class="ck">✓</span><div><b>Built pages faster</b><p>Old page text and layouts in; clean, responsive Next.js blocks out for every product and industry page.</p></div></div>
+          <div class="st"><span class="ck">✓</span><div><b>Mapped every old link</b><p>AI analysed hundreds of old URLs and wrote the full list of 301 redirects.</p></div></div>
+          <div class="st"><span class="ck">✓</span><div><b>Moved the content</b><p>AI scripts cleaned formatting errors as blogs and events moved into Sanity.</p></div></div>
+        </div>
+        <div class="out rv">
+          <div class="ln">$ npm run results</div>
+          <div class="r"><span>page speed</span><b>2× faster</b></div>
+          <div class="r"><span>broken links after launch</span><b>0</b></div>
+          <div class="r"><span>search rankings</span><b>kept</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy">
+      <div class="fn"><b>deploy.sh</b> ./deploy --prod</div>
+      <h2 class="rv">Git. Claude. Vercel<span class="dot">.</span></h2>
+      <p class="intro">I connect Git for push and pull, Claude in VS Code for prompts, and Vercel or Railway for hosting. Every change gets a preview link before it goes live.</p>
+      <div class="flow rv" id="flow">
+        <div class="fl-row">
+          <div class="nd2" data-i="0"><span class="orb"><svg viewBox="0 0 24 24"><path d="M4 7l5 5-5 5M12 18h8"/></svg></span><b>Claude in VS Code</b><small>you or I write a prompt</small></div>
+          <i class="wire" data-i="1"></i>
+          <div class="nd2" data-i="1"><span class="orb"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10 5"/></svg></span><b>GitHub</b><small>push · pull · checks</small></div>
+          <i class="wire" data-i="2"></i>
+          <div class="fork">
+            <div class="nd2" data-i="2"><span class="orb"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></svg></span><b>Vercel</b><small>front end + preview</small></div>
+            <div class="nd2" data-i="2"><span class="orb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span><b>Railway</b><small>APIs · databases</small></div>
+          </div>
+          <i class="wire" data-i="3"></i>
+          <div class="nd2 live" data-i="3"><span class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><b>yourdomain.com</b><small>live · SSL · fast</small></div>
+        </div>
+        <div class="tick"><span class="c1">❯</span> <span id="tk"></span></div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="fn"><b>stack.json</b> cat stack.json</div>
+      <h2 class="rv">Stack &amp; what I'm exploring.</h2>
+      <p class="intro">The tools I use, and the newest Claude features already in my workflow.</p>
+      <div class="stk rv">
+        <div class="grp ai"><div class="gh"><span>AI agents</span><i>core</i></div><div class="chs"><span>Claude Code</span><span>Codex</span><span>Manus AI</span><span>ChatGPT</span><span>Lovable</span></div></div>
+        <div class="grp"><div class="gh"><span>Code</span></div><div class="chs"><span>Next.js</span><span>React</span><span>API integration</span><span>Sanity CMS</span></div></div>
+        <div class="grp"><div class="gh"><span>Hosting</span></div><div class="chs"><span>Vercel</span><span>Railway</span><span>GitHub</span><span>Domains &amp; DNS</span></div></div>
+        <div class="grp"><div class="gh"><span>CMS &amp; e-commerce</span></div><div class="chs"><span>WordPress</span><span>WooCommerce</span><span>Shopify</span><span>Squarespace</span><span>Wix</span><span>Webflow</span></div></div>
+        <div class="grp"><div class="gh"><span>Growth &amp; CRM</span></div><div class="chs"><span>HubSpot</span><span>GHL</span><span>Klaviyo</span><span>Make</span></div></div>
+        <div class="grp"><div class="gh"><span>Design &amp; SEO</span></div><div class="chs"><span>Figma</span><span>Illustrator</span><span>Photoshop</span><span>Screaming Frog</span></div></div>
+      </div>
+      <h3 class="xh rv">Exploring in Claude right now</h3>
+      <div class="xp rv">
+        <div class="x"><span class="nw2">new</span><b>Agent Skills</b><p>Reusable SKILL.md packs for SEO audits, deploys and brand rules.</p></div>
+        <div class="x"><span class="nw2">new</span><b>MCP connectors</b><p>Claude works directly with GitHub, Figma and your CMS.</p></div>
+        <div class="x"><span class="nw2">new</span><b>Subagents</b><p>Parallel reviewers for SEO, accessibility and security.</p></div>
+        <div class="x"><b>Hooks</b><p>Automatic checks run before anything ships.</p></div>
+        <div class="x"><b>CLAUDE.md memory</b><p>Every session starts knowing the project's rules.</p></div>
+        <div class="x"><b>llms.txt &amp; AI search</b><p>Sites that AI search engines can read and cite.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:0">
+      <div class="fn"><b>contact.sh</b> ./start-project</div>
+      <div class="ctc rv">
+        <h2>Have a project? Let's build it with <span class="lav">AI</span><span class="dot">.</span></h2>
+        <p>New site, an AI product, a move off your old CMS, or a hand with domains and hosting. Share your information and references; your website can be ready in 2 days.</p>
+        <div class="acts" style="margin-top:28px"><a class="btn" href="index.html#contact">Get in touch →</a><a class="btn gh" href="index.html#work">See my work</a></div>
+      </div>
+      <footer><span>© 2026 Yesha Thompson · built with Claude Code</span><a href="index.html">← Back to portfolio</a></footer>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const glow=$('#glow');if(FINE)addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+$$('.sv').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('in')),3000);
+
+const count=(el,n,d)=>{if(RM){el.textContent=n;return}let t0=null;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target,+e.target.dataset.n,1400);cio.unobserve(e.target)}}));$$('[data-n]').forEach(e=>cio.observe(e));
+
+/* active file in sidebar */
+const links=$$('#side a'),secs=links.map(a=>document.getElementById(a.dataset.s));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));const on=$('#side a.on');if(on&&innerWidth<1000)on.scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&sio.observe(s));
+
+/* hero build */
+const bt=$('#bt'),blks=$$('#pv>.blk, #pv .cols .blk'),bst=$('#bst');
+const L=[['<span class="c1">❯</span> ','claude "build yourbrand.com from brief.md"',null],['<span class="c2">● reading brief.md · references/ · CLAUDE.md</span>',null,0],['<span class="c1">● plan</span> 6 pages · Sanity schemas · HubSpot form',null,1],['  ✎ components/Hero.tsx',null,null],['  ✎ app/(shop)/page.tsx',null,2],['<span class="c2">● npm run build</span> ✓  <span class="c2">security</span> ✓',null,null],['<span class="c3">● git push</span> → vercel',null,null],['<span class="c1">✓ live · yourbrand.com</span>',null,3]];
+const showB=i=>{if(i===null)return;if(i===2){blks.slice(2).forEach((b,k)=>setTimeout(()=>b.classList.add('on'),k*120))}else{const t=[0,1,null,5][i];if(t!=null)blks[t].classList.add('on')}};
+(async()=>{if(RM){bt.innerHTML=L.map(l=>l[0]+(l[1]?esc(l[1]):'')).join('\n');blks.forEach(b=>b.classList.add('on'));bst.textContent='✓ done';return}
+  while(true){bt.innerHTML='';blks.forEach(b=>b.classList.remove('on'));bst.textContent='● running';
+    for(const [pre,typed,show] of L){const d=document.createElement('div');d.innerHTML=pre;bt.appendChild(d);
+      if(typed){let t='';for(const ch of typed){t+=ch;d.innerHTML=pre+esc(t)+'<span class="caret" style="height:1em"></span>';await sl(32)}d.innerHTML=pre+esc(t);await sl(300)}else await sl(520);showB(show)}
+    bst.textContent='✓ done';await sl(4200)}})();
+
+/* tabs */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));$$('.pane').forEach(p=>p.hidden=p.id!==b.dataset.p)});
+
+/* prompt demo */
+const site=$('#site'),log=$('#log'),sh=$('#sh'),sb=$('#sb'),sc=$('#scd'),ban=$('#ban'),dep=$('#dep');
+const base={h:sh.textContent,b:sb.textContent,c:sc.innerHTML};
+const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+const R=[
+ {k:/reset|undo|original/,f:'git checkout .',run(){site.className='site';ban.classList.remove('on');sh.textContent=base.h;sb.textContent=base.b;sc.innerHTML=base.c}},
+ {k:/dark|night|light/,f:'app/globals.css',run(){site.classList.toggle('dark')}},
+ {k:/sale|black friday|discount|banner|promo/,f:'components/Banner.tsx',run(){ban.classList.add('on');pop(ban);sb.textContent='Shop the sale'}},
+ {k:/event|workshop/,f:'app/events/page.tsx',run(){if(!$('#ev')){const d=document.createElement('div');d.id='ev';d.style.gridColumn='1/-1';d.innerHTML='<b>Upcoming events</b>Sat 6 Dec · Open studio · Sat 13 Dec · Glazing workshop';sc.appendChild(d);pop(d)}}},
+ {k:/headline|title|rewrite|copy/,f:'app/page.tsx',run(){sh.textContent='Made by hand. Used every day.';pop(sh)}},
+ {k:/product|add .*(vase|item)/,f:'sanity → product',run(){const d=document.createElement('div');d.innerHTML='<b>Vases</b>From $52';sc.insertBefore(d,sc.firstChild);pop(d)}},
+];
+let busy=false;
+const run=q=>{q=q.trim();if(!q||busy)return;const ql=q.toLowerCase(),r=R.find(r=>r.k.test(ql));busy=true;dep.classList.remove('on');
+  const out=[`\n<span class="c1">❯</span> ${esc(q)}`];
+  if(r)out.push(`<span class="c2">  ● reading ${r.f}</span>`,`  ✎ editing ${r.f}`,`<span class="c2">  ● build … passed</span>`,`<span class="c1">  ✓ pushed · deployed to Vercel</span>`);
+  else out.push(`<span class="c2">  ● thinking…</span>`,`<span class="c1">  On your real site I'd do that too. Here, try: dark mode, sale banner, events, headline, add a product.</span>`);
+  out.forEach((l,i)=>setTimeout(()=>{log.innerHTML+='\n'+l;log.scrollTop=log.scrollHeight;if(r&&i===2){r.run(ql);site.classList.remove('flash');void site.offsetWidth;site.classList.add('flash')}if(i===out.length-1){busy=false;if(r)dep.classList.add('on')}},RM?0:i*400))};
+$('#pf').addEventListener('submit',e=>{e.preventDefault();run($('#pi').value);$('#pi').value=''});
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.q');if(b)run(b.textContent)});
+
+/* pins */
+const mock=$('#mock'),cl=$('#clist');let pc=0;
+const pin=(x,y,txt)=>{pc++;const p=document.createElement('div');p.className='pn';p.style.left=x+'%';p.style.top=y+'%';
+  const num=document.createElement('span');num.textContent=pc;const bub=document.createElement('div');bub.className='bub';p.append(num,bub);mock.appendChild(p);
+  const side=()=>p.classList.toggle('lft',parseFloat(p.style.left)>55);side();
+  const li=document.createElement('li');li.innerHTML=`<b>#${pc}</b><input aria-label="Comment ${pc}" placeholder="Type your comment…">`;const inp=li.querySelector('input');
+  const sync=()=>{bub.textContent=inp.value;bub.hidden=!inp.value.trim()};inp.value=txt||'';sync();inp.addEventListener('input',sync);
+  inp.addEventListener('focus',()=>{$$('.pn').forEach(x=>x.classList.remove('act'));p.classList.add('act')});
+  cl.appendChild(li);cl.scrollTop=cl.scrollHeight;
+  let d=false;p.addEventListener('pointerdown',e=>{e.stopPropagation();d=true;p.setPointerCapture(e.pointerId)});
+  p.addEventListener('pointermove',e=>{if(!d)return;const b=mock.getBoundingClientRect();p.style.left=clamp((e.clientX-b.left)/b.width*100,0,100)+'%';p.style.top=clamp((e.clientY-b.top)/b.height*100,12,100)+'%';side()});
+  p.addEventListener('pointerup',()=>{d=false;inp.focus({preventScroll:true})});return li};
+mock.addEventListener('pointerdown',e=>{if(e.target.classList.contains('pn'))return;const b=mock.getBoundingClientRect();pin((e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100,'').querySelector('input').focus({preventScroll:true})});
+pin(22,34,'Can the headline be bigger?');pin(14,66,'Love this button');
+
+/* roles */
+const role=dev=>$$('#perm li').forEach(li=>{const ok=dev||li.dataset.o==='1';li.classList.toggle('lock',!ok);li.querySelector('em').textContent=ok?'write':'locked'});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));role(b.dataset.r==='d')});role(false);
+
+
+/* case steps */
+const stio=new IntersectionObserver(es=>{if(es[0].isIntersecting){stio.disconnect();$$('#steps .st').forEach((s,i)=>setTimeout(()=>s.classList.add('on'),RM?0:300+i*450))}},{threshold:.3});stio.observe($('#steps'));
+
+/* pipeline */
+const nds=$$('#flow .nd2'),wires=$$('#flow .wire'),tk=$('#tk');
+const msgs=['claude "add an events page"  ✎ app/events/page.tsx','git push origin main  → checks: build ✓ lint ✓ security ✓','preview ready → pr-48.yourdomain.vercel.app  ·  API on Railway ✓','✓ live on yourdomain.com'];
+const typeTk=async s=>{tk.textContent='';if(RM){tk.textContent=s;return}for(const c of s){tk.textContent+=c;await sl(14)}};
+const runFlow=async()=>{while(true){nds.forEach(n=>n.classList.remove('on'));wires.forEach(w=>w.className='wire');
+  for(let i=0;i<4;i++){const w=wires.find(w=>+w.dataset.i===i);if(w){w.classList.add('go');await sl(RM?0:900);w.className='wire done'}
+    nds.filter(n=>+n.dataset.i===i).forEach(n=>n.classList.add('on'));await typeTk(msgs[i]);await sl(RM?0:1100)}
+  if(RM)return;await sl(3000)}};
+const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){fio.disconnect();runFlow()}},{threshold:.3});fio.observe($('#flow'));
+
+
+}
+</script>
+
+</body>
+</html>
