@@ -328,6 +328,61 @@ kbd{font-family:var(--fm);background:rgba(255,255,255,.15);padding:1px 7px;borde
 .playbtn i{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-style:normal;transition:transform .6s var(--ease)}
 .playbtn:hover i{transform:scale(1.15) rotate(120deg)}
 
+/* case studies: Leadly-style story in a compact panel; hover the story and it scrolls itself */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ctab{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:14px;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.ctab:hover{transform:translateY(-2px);border-color:var(--ink)}
+.ctab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cbox{position:relative;height:min(78vh,620px);border-radius:var(--r);background:#2b2b2b;color:#f3efe6;overflow:hidden}
+.cpanel{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.05fr;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.cpanel.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.cp-left{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.cp-read{align-self:flex-start;margin-top:26px}
+.cp-pill{align-self:flex-start;font-size:14px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);margin-bottom:16px}
+.cp-client{font-family:var(--fh);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--blue);display:flex;align-items:baseline}
+.cp-client i{width:6px;height:6px;border-radius:50%;background:var(--lav);margin-left:3px}
+.cp-h{font-size:clamp(30px,3vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:8px 0 14px}
+.cp-intro{font-size:16px;opacity:.75;max-width:460px}
+.cp-l{font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:auto 0 10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.cp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cp-stats dt{font-family:var(--fm);font-size:11px;opacity:.6}
+.cp-stats b{display:block;font-family:var(--fh);font-size:clamp(20px,1.9vw,28px);letter-spacing:-.03em;line-height:1.15;color:#fff}
+.cp-stats small{font-size:12px;opacity:.6;line-height:1.3;display:block}
+.cp-right{position:relative;border-left:1px solid rgba(255,255,255,.12)}
+.reader{position:absolute;inset:0;overflow-y:auto;padding:60px 48px 60px 76px;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.reader::-webkit-scrollbar{display:none}
+.rsteps{list-style:none;position:relative}
+.rsteps:before{content:"";position:absolute;left:-36px;top:6px;bottom:6px;width:1.5px;background:rgba(255,255,255,.18)}
+.rs{position:relative;padding:20px 0 34px;opacity:.35;transition:opacity .5s var(--ease)}
+.rs.lit{opacity:1}
+.rs:before{content:"";position:absolute;left:-41px;top:26px;width:11px;height:11px;border-radius:50%;background:#777;transition:background .4s,transform .4s}
+.rs.lit:before{background:#ff2e88;transform:scale(1.2)}
+.rs-d{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.rs-f{font-family:var(--fh);font-weight:800;font-size:clamp(48px,4.4vw,66px);letter-spacing:-.05em;line-height:1;margin-top:4px}
+.rs h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px}
+.rs-c{font-size:16px;opacity:.75}
+.rs-end{display:inline-block;margin:10px 0 40px;font-weight:700;border-bottom:2px solid var(--blue);color:#fff}
+.rbar{position:absolute;right:18px;top:40px;bottom:40px;width:3px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.rbar i{display:block;width:100%;height:0;background:var(--blue)}
+.rhint{position:absolute;left:76px;bottom:14px;font-family:var(--fm);font-size:11px;opacity:.5;pointer-events:none;transition:opacity .3s}
+.cp-right:hover .rhint{opacity:0}
+.rcur{position:fixed;left:0;top:0;z-index:70;width:290px;height:290px;margin:-145px 0 0 -145px;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .3s,transform .45s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.rcur.on{opacity:1;transform:scale(1) rotate(var(--tilt,0deg))}
+.rcur-img{position:absolute;inset:0;transition:background .35s}
+.rcur span{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:#3a54d6;color:#fff;font-weight:700;font-size:14px}
+body.cs-hover #cur{opacity:0!important}
+@media (max-width:980px){
+  .cbox{height:auto}
+  .cpanel{position:relative;display:none;grid-template-columns:minmax(0,1fr)}
+  .cpanel.on{display:grid}
+  .cp-left{padding:26px 22px 10px}
+  .cp-stats{grid-template-columns:1fr 1fr;margin-bottom:8px}
+  .cp-right{height:440px;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .reader{padding:40px 30px 40px 56px}
+  .rhint{left:56px}
+  .rcur{display:none}
+}
+
 /* reviews */
 .reviews{padding:120px 0 20px}
 .rgrid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:22px;align-items:start}
@@ -491,6 +546,7 @@ footer{padding:80px 0 30px}
       <a href="#testimonials"><span class="roll" data-r>Testimonials</span></a>
       <a href="#services"><span class="roll" data-r>Services</span></a>
       <a href="#work"><span class="roll" data-r>Work</span></a>
+      <a href="case-studies.html"><span class="roll" data-r>Case studies</span></a>
       <a href="#experience"><span class="roll" data-r>Experience</span></a>
       <a href="#contact"><span class="roll" data-r>Contact</span></a>
     </nav>
@@ -502,7 +558,7 @@ footer{padding:80px 0 30px}
   </div>
 </header>
 <nav id="mobileMenu">
-  <a href="#testimonials">Testimonials</a><a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  <a href="#testimonials">Testimonials</a><a href="#services">Services</a><a href="#work">Work</a><a href="case-studies.html">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="top">
@@ -627,10 +683,107 @@ footer{padding:80px 0 30px}
     </div>
   </section>
 
+  <!-- CASE STUDIES -->
+  <section class="sec cases" id="case-studies">
+    <div class="wrap">
+      <span class="kicker">04 — Case studies</span>
+      <div class="sec-head"><h2 class="h-xl split">Behind the build<span class="da"></span></h2>
+        <a class="btn mag rv" href="case-studies.html"><span class="roll" data-r>All case studies</span><span class="ic"><i>↗</i><i>↗</i></span></a></div>
+      <div class="ctabs rv" id="ctabs"><button class="ctab on" data-i="0">GEC Transfers</button><button class="ctab" data-i="1">Printberry</button><button class="ctab" data-i="2">Great Dwellings</button><button class="ctab" data-i="3">Teach Your Child to Read</button><button class="ctab" data-i="4">Groff Landscape Design</button><button class="ctab" data-i="5">Caldera Lab</button></div>
+      <div class="cbox rv" id="hcard">
+        <div class="cpanel on" data-id="gec-transfers">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">GEC Transfers<i></i></p>
+            <h3 class="cp-h">I didn't just build their website. I built the whole brand.</h3>
+            <p class="cp-intro">GEC Transfers came to me with a business and nothing else. No brand, no design, no website. Just a transport company that needed to look the part and take bookings online.</p>
+            <a class="btn lav cp-read" href="case-studies.html#gec-transfers">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="Blank page" data-art="linear-gradient(135deg,#2a2a2a,#0b0b0b)"><p class="rs-d">Before</p><h3>A business, and nothing else</h3><p class="rs-c">No brand guidelines, no design, no website. Every decision was still waiting to be made.</p></li><li class="rs" data-label="Brand guidelines" data-art="conic-gradient(from 200deg at 60% 60%,#38B6FF,#D9BCD6,#FFF8E7,#38B6FF)"><p class="rs-d">Step 1</p><h3>Brand first</h3><p class="rs-c">Before a single page existed, I put together brand guidelines: colours, fonts, how the logo is used, the feel of the photos.</p></li><li class="rs" data-label="Figma board" data-art="radial-gradient(circle at 30% 30%,#ff7262 0 12%,transparent 13%),radial-gradient(circle at 70% 30%,#a259ff 0 12%,transparent 13%),radial-gradient(circle at 30% 70%,#1abcfe 0 12%,transparent 13%),radial-gradient(circle at 70% 70%,#0acf83 0 12%,transparent 13%),#1e1e1e"><p class="rs-d">Step 2</p><h3>A Figma board for every page</h3><p class="rs-c">The whole site was designed in Figma first, so the client could see every page, comment and change their mind before anything was built.</p></li><li class="rs" data-label="Revisions" data-art="repeating-linear-gradient(-45deg,#D9BCD6 0 18px,#cfaecb 18px 36px)"><p class="rs-d">Step 3</p><h3>Changes, changes, changes</h3><p class="rs-c">And they did change their minds, many times. That's what Figma is for: moving a box in a design costs minutes, in a live site it costs days.</p></li><li class="rs" data-label="Research" data-art="linear-gradient(160deg,#FFF8E7,#f0dcae)"><p class="rs-d">Step 4</p><h3>Homework on bookings</h3><p class="rs-c">I compared the booking systems, read what real users said in reviews, and went through the documentation to see what each could actually do.</p></li><li class="rs" data-label="Rezdy bookings" data-art="conic-gradient(from 220deg at 65% 40%,#0b2d4d,#38B6FF,#d6efff,#1d5f9c)"><p class="rs-d">Step 5</p><p class="rs-f">Rezdy</p><h3>The one that fit</h3><p class="rs-c">Only after all that did I pick the booking system that fit how GEC really works.</p></li><li class="rs" data-label="WordPress build" data-art="radial-gradient(circle at 50% 50%,#fff 0 20%,transparent 21%),linear-gradient(135deg,#21759b,#0b3b52)"><p class="rs-d">Step 6</p><h3>Built in WordPress</h3><p class="rs-c">With the design signed off, I built the whole site in WordPress, from the homepage to the booking flow.</p></li><li class="rs" data-label="Two years" data-art="conic-gradient(from 200deg at 60% 60%,#38B6FF,#D9BCD6,#FFF8E7,#38B6FF)"><p class="rs-d">Now</p><p class="rs-f">2 years</p><h3>Still working together</h3><p class="rs-c">A complete site customers can book from, one consistent look everywhere, and a two-year working relationship.</p></li></ol><a class="rs-end" href="case-studies.html#gec-transfers">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+        <div class="cpanel" data-id="printberry">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">Printberry<i></i></p>
+            <h3 class="cp-h">Their app took a cut of every sale. So I built them their own.</h3>
+            <p class="cp-intro">Printberry is a DTF printing business. Its Shopify store leaned on one feature above all: a product customiser that came from a third-party app, which took a percentage of every single sale.</p>
+            <a class="btn lav cp-read" href="case-studies.html#printberry">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="Live preview" data-art="radial-gradient(ellipse at 50% 55%,#fff 0 30%,transparent 31%),linear-gradient(135deg,#ff2e88,#38B6FF)"><p class="rs-d">Before</p><h3>The feature everything depended on</h3><p class="rs-c">Customers saw their design on a blank white product and could change the colour, font, size and more before ordering.</p></li><li class="rs" data-label="Revenue share" data-art="repeating-radial-gradient(circle at 50% 50%,#2a7a4a 0 10px,#3a9a5e 10px 20px)"><p class="rs-d">The catch</p><h3>A cut of every order</h3><p class="rs-c">The app took a percentage of every sale. The more Printberry sold, the more it paid.</p></li><li class="rs" data-label="Growth tax" data-art="conic-gradient(from 200deg at 60% 65%,#7a1e4a,#ff2e88,#ffb3d1,#ffe7ad,#7a1e4a)"><p class="rs-d">The problem</p><h3>Punished for growing</h3><p class="rs-c">A one-off cost you can plan around. A cut of every order grows when you grow, and it never stops.</p></li><li class="rs" data-label="Custom plugin" data-art="radial-gradient(ellipse at 50% 55%,#fff 0 30%,transparent 31%),linear-gradient(135deg,#ff2e88,#38B6FF)"><p class="rs-d">The fix</p><h3>A customiser of their own</h3><p class="rs-c">I built a custom plugin for the store with the same live preview: colour, font, size and more, just like before.</p></li><li class="rs" data-label="Lean store" data-art="conic-gradient(from 200deg at 60% 65%,#7a1e4a,#ff2e88,#ffb3d1,#ffe7ad,#7a1e4a)"><p class="rs-d">Made to measure</p><h3>Nothing it doesn't need</h3><p class="rs-c">Built just for Printberry, it does exactly what the store needs and nothing more, which keeps the store lean.</p></li><li class="rs" data-label="0% cut" data-art="repeating-radial-gradient(circle at 50% 50%,#2a7a4a 0 10px,#3a9a5e 10px 20px)"><p class="rs-d">Now</p><p class="rs-f">0%</p><h3>Every sale stays theirs</h3><p class="rs-c">No percentage, no surprise fees, and no waiting on someone else's update. Every order is money they keep.</p></li></ol><a class="rs-end" href="case-studies.html#printberry">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+        <div class="cpanel" data-id="great-dwellings">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">Great Dwellings<i></i></p>
+            <h3 class="cp-h">A website the team can run without a developer.</h3>
+            <p class="cp-intro">Great Dwellings needed a site that looked polished on day one and stayed fresh for years. The goal: when a project finishes, the team adds it themselves in minutes.</p>
+            <a class="btn lav cp-read" href="case-studies.html#great-dwellings">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="The goal" data-art="conic-gradient(from 210deg at 65% 55%,#5a3d0a,#ffb200,#ffe7ad,#c98a12)"><p class="rs-d">The goal</p><h3>Easy to update, forever</h3><p class="rs-c">New projects added in minutes, by the team, with no broken layouts.</p></li><li class="rs" data-label="CMS" data-art="linear-gradient(#ffe7ad 2px,transparent 2px) 0 0/30px 30px,linear-gradient(90deg,#ffe7ad 2px,transparent 2px) 0 0/30px 30px,#c98a12"><p class="rs-d">The plan</p><h3>Build the content, not just the pages</h3><p class="rs-c">Instead of designing each page by hand, I set up CMS collections: the team fills in a form, Webflow builds the page.</p></li><li class="rs" data-label="Collections" data-art="conic-gradient(from 210deg at 65% 55%,#5a3d0a,#ffb200,#ffe7ad,#c98a12)"><p class="rs-d">The structure</p><p class="rs-f">5</p><h3>Collections</h3><p class="rs-c">Projects, Categories, Team, Testimonials and Journal, linked with reference fields so everything stays connected.</p></li><li class="rs" data-label="Webflow limits" data-art="linear-gradient(#ffe7ad 2px,transparent 2px) 0 0/30px 30px,linear-gradient(90deg,#ffe7ad 2px,transparent 2px) 0 0/30px 30px,#c98a12"><p class="rs-d">The limits</p><p class="rs-f">100</p><h3>Items per list</h3><p class="rs-c">Webflow lists stop at 100 items, so the portfolio uses pagination. Nested lists are capped too, so testimonials use reference filters instead.</p></li><li class="rs" data-label="Galleries" data-art="conic-gradient(from 210deg at 65% 55%,#5a3d0a,#ffb200,#ffe7ad,#c98a12)"><p class="rs-d">More limits</p><p class="rs-f">25</p><h3>Photos per gallery field</h3><p class="rs-c">Big galleries are split between the gallery field and the rich-text story. And I sized the plan to how much they'll publish.</p></li><li class="rs" data-label="Team-run site" data-art="linear-gradient(#ffe7ad 2px,transparent 2px) 0 0/30px 30px,linear-gradient(90deg,#ffe7ad 2px,transparent 2px) 0 0/30px 30px,#c98a12"><p class="rs-d">Now</p><h3>A form, not a developer</h3><p class="rs-c">Adding a project is a form to fill in. Every page uses the same template, so the design stays consistent for years.</p></li></ol><a class="rs-end" href="case-studies.html#great-dwellings">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+        <div class="cpanel" data-id="teach-your-child-to-read">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">Teach Your Child to Read<i></i></p>
+            <h3 class="cp-h">From Weebly to WordPress, without losing what worked.</h3>
+            <p class="cp-intro">Teach Your Child to Read is a reading program for children. Its website lived on Weebly, which gets tight as a business grows: limited layouts, limited control.</p>
+            <a class="btn lav cp-read" href="case-studies.html#teach-your-child-to-read">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="Old site" data-art="conic-gradient(from 200deg at 65% 60%,#6e4b6b,#b996b5,#D9BCD6,#fff3e0,#6e4b6b)"><p class="rs-d">Before</p><h3>Outgrowing Weebly</h3><p class="rs-c">Fine for getting started, but not much room to add anything new.</p></li><li class="rs" data-label="Migration" data-art="radial-gradient(circle at 50% 50%,#fff 0 20%,transparent 21%),linear-gradient(135deg,#21759b,#0b3b52)"><p class="rs-d">The move</p><h3>Every page came across</h3><p class="rs-c">I rebuilt the whole site in WordPress with Divi, and every piece of content came with it.</p></li><li class="rs" data-label="Design handoff" data-art="repeating-linear-gradient(-45deg,#D9BCD6 0 18px,#cfaecb 18px 36px)"><p class="rs-d">Teamwork</p><h3>Side by side with their designer</h3><p class="rs-c">They created the look, I turned it into real, working pages.</p></li><li class="rs" data-label="Daily updates" data-art="conic-gradient(from 200deg at 65% 60%,#6e4b6b,#b996b5,#D9BCD6,#fff3e0,#6e4b6b)"><p class="rs-d">Every day</p><h3>Never a quiet day</h3><p class="rs-c">Thousands of miles apart, so every workday ended with screenshots and short videos of what I'd built.</p></li><li class="rs" data-label="Divi editor" data-art="linear-gradient(160deg,#FFF8E7,#f0dcae)"><p class="rs-d">Why Divi</p><h3>They can edit it themselves</h3><p class="rs-c">Change text, swap images, add pages, without waiting on a developer.</p></li><li class="rs" data-label="Repeat client" data-art="conic-gradient(from 200deg at 65% 60%,#6e4b6b,#b996b5,#D9BCD6,#fff3e0,#6e4b6b)"><p class="rs-d">Now</p><p class="rs-f">1 yr+</p><h3>Hired again straight away</h3><p class="rs-c">The client loved it so much they brought me back for the Groff Landscape Design website.</p></li></ol><a class="rs-end" href="case-studies.html#teach-your-child-to-read">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+        <div class="cpanel" data-id="groff-landscape-design">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">Groff Landscape Design<i></i></p>
+            <h3 class="cp-h">From no online presence to a portfolio that keeps growing.</h3>
+            <p class="cp-intro">Groff Landscape Design had no website at all. Their gardens were beautiful, but unless you had seen one in person, you would never know.</p>
+            <a class="btn lav cp-read" href="case-studies.html#groff-landscape-design">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="No website" data-art="linear-gradient(135deg,#2a2a2a,#0b0b0b)"><p class="rs-d">Before</p><h3>Invisible online</h3><p class="rs-c">Word of mouth only. Nowhere to send a new lead.</p></li><li class="rs" data-label="Full build" data-art="conic-gradient(from 160deg at 35% 70%,#1f4d2a,#7fb77e,#e3f2d9,#2f6b3a)"><p class="rs-d">Step 1</p><h3>The whole site, from scratch</h3><p class="rs-c">Every page, first to last, built in WordPress with Divi.</p></li><li class="rs" data-label="Big photos" data-art="radial-gradient(circle at 25% 75%,#2f6b3a 0 22%,transparent 23%),linear-gradient(150deg,#c9e8c2,#7fb77e)"><p class="rs-d">Step 2</p><h3>Photos lead the way</h3><p class="rs-c">In landscape design the pictures do the selling, so the layouts open with big images.</p></li><li class="rs" data-label="Developments" data-art="conic-gradient(from 160deg at 35% 70%,#1f4d2a,#7fb77e,#e3f2d9,#2f6b3a)"><p class="rs-d">Step 3</p><h3>A Developments section</h3><p class="rs-c">Larger development projects get room of their own, not squeezed in with smaller jobs.</p></li><li class="rs" data-label="Divi editor" data-art="radial-gradient(circle at 25% 75%,#2f6b3a 0 22%,transparent 23%),linear-gradient(150deg,#c9e8c2,#7fb77e)"><p class="rs-d">Step 4</p><h3>Easy to keep growing</h3><p class="rs-c">The team adds new projects and photos with a drag-and-drop editor.</p></li><li class="rs" data-label="Live site" data-art="conic-gradient(from 160deg at 35% 70%,#1f4d2a,#7fb77e,#e3f2d9,#2f6b3a)"><p class="rs-d">Now</p><h3>A home online</h3><p class="rs-c">One link for every new lead, and a portfolio that grows with every garden.</p></li></ol><a class="rs-end" href="case-studies.html#groff-landscape-design">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+        <div class="cpanel" data-id="caldera-lab">
+          <div class="cp-left">
+            <p class="cp-pill">Case study</p>
+            <p class="cp-client">Caldera Lab<i></i></p>
+            <h3 class="cp-h">A clean store for a clean-skincare brand.</h3>
+            <p class="cp-intro">Caldera Lab makes skincare for men. Their customers want straight answers: what does it do, is it right for me, how fast can I get it?</p>
+            <a class="btn lav cp-read" href="case-studies.html#caldera-lab">Read the full story <span class="ic">↗</span></a>
+          </div>
+          <div class="cp-right">
+            <div class="reader" data-lenis-prevent><ol class="rsteps"><li class="rs" data-label="Product page" data-art="conic-gradient(from 180deg at 60% 65%,#0b0b0b,#8a7558,#efe6d6,#2a241c)"><p class="rs-d">The challenge</p><h3>You can't try skincare online</h3><p class="rs-c">No smell, no feel, no tester. The product page has to do a shop assistant's job, on a phone.</p></li><li class="rs" data-label="Liquid code" data-art="linear-gradient(135deg,#2a2a2a,#0b0b0b)"><p class="rs-d">The approach</p><h3>Straight into the code</h3><p class="rs-c">I worked in Shopify's Liquid code instead of settling for what the theme allowed.</p></li><li class="rs" data-label="Real answers" data-art="conic-gradient(from 180deg at 60% 65%,#0b0b0b,#8a7558,#efe6d6,#2a241c)"><p class="rs-d">Product pages</p><h3>Built around real questions</h3><p class="rs-c">Ingredients, routine and results, right where shoppers look for them.</p></li><li class="rs" data-label="Fast pages" data-art="linear-gradient(160deg,#FFF8E7,#f0dcae)"><p class="rs-d">Apps & payments</p><h3>Only what's needed</h3><p class="rs-c">Apps and payment gateways set up, the list kept short so pages stay quick.</p></li><li class="rs" data-label="Caldera Lab" data-art="conic-gradient(from 180deg at 60% 65%,#0b0b0b,#8a7558,#efe6d6,#2a241c)"><p class="rs-d">Now</p><h3>Feels like the brand</h3><p class="rs-c">Clean, calm and easy to buy from.</p></li></ol><a class="rs-end" href="case-studies.html#caldera-lab">Read the full story ↗</a></div>
+            <span class="rbar"><i></i></span>
+            <span class="rhint">Hover to read ↓ · scroll to go at your own pace</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rcur" id="rcur" aria-hidden="true"><div class="rcur-img" id="rcurImg"></div><span id="rcurLab"></span></div>
+  </section>
+
   <!-- EXPERIENCE -->
   <section class="sec" id="experience">
     <div class="wrap">
-      <span class="kicker">04 — Experience</span>
+      <span class="kicker">05 — Experience</span>
       <div class="sec-head"><h2 class="h-xl split">8+ years, fully remote<span class="da"></span></h2></div>
       <div class="exp-grid">
         <div class="yrs rv"><b><span data-count="8">0</span><em>+</em></b><p>years designing and developing websites for brands and businesses around the world.</p></div>
@@ -647,7 +800,7 @@ footer{padding:80px 0 30px}
   <section class="contact" id="contact">
     <div class="glow" id="glow"></div>
     <div class="wrap">
-      <span class="kicker" style="justify-content:center;color:rgba(255,248,231,.65)">05 — Contact</span>
+      <span class="kicker" style="justify-content:center;color:rgba(255,248,231,.65)">06 — Contact</span>
       <h2>Got a project in mind?<br>Let's <span class="typed" id="typed">build</span><span class="caret"></span> it<span class="da"></span></h2>
       <div class="cta-row">
         <a class="btn lav mag" href="mailto:yeshathompson87@gmail.com"><span class="roll" data-r>Email me</span><span class="ic"><i>→</i><i>→</i></span></a>
@@ -777,7 +930,7 @@ function findEgg(){}
 
 /* ---------- floating "client love" badge ---------- */
 const orb=$('#orb');
-function orbVis(){const r=$('#testimonials').getBoundingClientRect(),inRev=r.top<innerHeight*.8&&r.bottom>innerHeight*.2;
+function orbVis(){const inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>innerHeight*.2},inRev=inView($('#testimonials'))||inView($('#hcard'));
   orb.classList.toggle('show',scrollY>innerHeight*.7&&!inRev&&document.body.scrollHeight-scrollY-innerHeight>500)}
 addEventListener('scroll',orbVis,{passive:true});orbVis();
 let orbRot=0,orbLast=scrollY;(function spin(){const d=scrollY-orbLast;orbLast=scrollY;orbRot+=.25+Math.abs(d)*.35;$('#orbText').style.transform=`rotate(${orbRot}deg)`;requestAnimationFrame(spin)})();
@@ -811,6 +964,35 @@ function closeV(){vv.pause();vv.removeAttribute('src');vv.load();vbox.hidden=tru
 $('#vboxX').addEventListener('click',closeV);vbox.addEventListener('click',e=>{if(e.target===vbox)closeV()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!vbox.hidden)closeV()});
 
+
+/* ---------- case studies: tabs, a story window that scrolls itself on hover, picture follows the mouse ---------- */
+(function(){const box=$('#hcard');if(!box)return;const P=$$('.cpanel',box),T=$$('#ctabs .ctab'),body=document.body;
+  const cur=$('#rcur'),cimg=$('#rcurImg'),clab=$('#rcurLab');let active=0,hovering=false,lastUser=0;
+  function light(panel){const r=panel.querySelector('.reader'),mid=r.getBoundingClientRect().top+r.clientHeight*.55;
+    panel.querySelectorAll('.rs').forEach(li=>{const b=li.getBoundingClientRect();li.classList.toggle('lit',b.top<mid)});
+    const max=r.scrollHeight-r.clientHeight;panel.querySelector('.rbar i').style.height=(max>0?r.scrollTop/max*100:100)+'%'}
+  function show(k){active=k;P.forEach((p,j)=>p.classList.toggle('on',j===k));T.forEach((t,j)=>t.classList.toggle('on',j===k));
+    const r=P[k].querySelector('.reader');r.scrollTop=0;light(P[k])}
+  T.forEach((t,k)=>t.addEventListener('click',()=>show(k)));
+  P.forEach(p=>{const r=p.querySelector('.reader');r.addEventListener('scroll',()=>light(p),{passive:true});
+    ['wheel','touchstart','pointerdown'].forEach(ev=>r.addEventListener(ev,()=>lastUser=performance.now(),{passive:true}));
+    const right=p.querySelector('.cp-right');right.addEventListener('pointerenter',()=>hovering=true);right.addEventListener('pointerleave',()=>hovering=false)});
+  show(0);
+  // reading: while you hover the story it scrolls itself; your own scrolling takes over for a moment
+  let inView=false;const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.closest('.cpanel')===P[active])inView=e.isIntersecting}),{threshold:.6});
+  P.forEach(p=>vio.observe(p.querySelector('.cp-right')));
+  (function auto(){const r=P[active].querySelector('.reader');
+    const go=!reduced&&performance.now()-lastUser>1500&&(fine?hovering:inView);
+    if(go&&r.scrollTop<r.scrollHeight-r.clientHeight-1)r.scrollTop+=fine?.7:.5;
+    requestAnimationFrame(auto)})();
+  // picture box follows the mouse over each step, like the reference
+  if(!fine||reduced)return;let mx=0,my=0,x=0,y=0,on=false;
+  $$('.rs',box).forEach(li=>{
+    li.addEventListener('pointerenter',e=>{cimg.style.background=li.dataset.art;clab.textContent=li.dataset.label;if(!on){x=mx=e.clientX;y=my=e.clientY}on=true;cur.classList.add('on');body.classList.add('cs-hover')});
+    li.addEventListener('pointerleave',()=>{on=false;cur.classList.toggle('on',false);body.classList.toggle('cs-hover',false)})});
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+  (function f(){const dx=mx-x;x+=dx*.15;y+=(my-y)*.15;cur.style.left=x+'px';cur.style.top=y+'px';cur.style.setProperty('--tilt',Math.max(-6,Math.min(6,dx*.05))+'deg');requestAnimationFrame(f)})();
+})();
 
 /* ---------- copy email ---------- */
 $('#copyEmail').addEventListener('click',async()=>{const em='yeshathompson87@gmail.com';try{await navigator.clipboard.writeText(em);toast('📋 Email copied!')}catch{toast(em)}});
@@ -948,9 +1130,11 @@ function intro(){
    .from('#loader b span,#loader b i',{yPercent:120,duration:.8,ease:'expo.out',stagger:.1})
    .to('#loader',{clipPath:'circle(0% at 50% 50%)',duration:1,ease:'expo.inOut',delay:.2})
    .from('#name .w>span',{yPercent:115,rotate:6,duration:1.1,ease:'expo.out',stagger:.08},'-=.5')
-   .to('.hero .rv',{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.06},'<.15')
+   .to('.hero .rv',{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.06,onComplete:function(){this.targets().forEach(doneReveal)}},'<.15')
    .add(()=>{$('#loader').remove();$('#traveller').classList.add('on');$$('.hero [data-count]').forEach(count)},'-=.7');
 }
+// once revealed, hand the element back to its own CSS so hover tilts and lifts work
+function doneReveal(el){el.classList.remove('rv');gsap.set(el,{clearProps:'opacity,transform'})}
 function scrollFx(){
   if(!hasG||reduced)return;
   // buttery smooth scrolling (Lenis), kept in sync with ScrollTrigger
@@ -959,7 +1143,7 @@ function scrollFx(){
     document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
       const t=h==='#top'||h==='#'?0:$(h);if(t===null)return;e.preventDefault();lenis.scrollTo(t,{offset:0,duration:1.4})})}
   $$('.split').forEach(h=>{if(h.id==='name')return;gsap.from($$('.w>span',h),{yPercent:115,rotate:5,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:h,start:'top 88%'}})});
-  $$('.rv').forEach(el=>{if(el.closest('.hero'))return;gsap.to(el,{opacity:1,y:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+  $$('.rv').forEach(el=>{if(el.closest('.hero'))return;gsap.to(el,{opacity:1,y:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'},onComplete:()=>doneReveal(el)})});
   gsap.to('.manifesto .fw',{color:'var(--ink)',stagger:.1,ease:'none',scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'bottom 60%',scrub:true}});
   gsap.to('#fillbar',{height:'100%',ease:'none',scrollTrigger:{trigger:'#jobs',start:'top 65%',end:'bottom 65%',scrub:true}});
   $$('#jobs li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 65%',onEnter:()=>li.classList.add('lit'),onLeaveBack:()=>li.classList.remove('lit')}));

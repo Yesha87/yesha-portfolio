@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studies · Yesha Thompson</title>
+<meta name="description" content="Six short stories about websites Yesha Thompson built on WordPress, Shopify and Webflow: the problem, the work, and how it turned out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23D9BCD6'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%230b0b0b'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8E7; --lav:#D9BCD6; --lav2:#b996b5; --blue:#38B6FF; --black:#0b0b0b;
+  --bg:var(--cream); --ink:var(--black); --muted:#5a5160; --card:#fffdf7; --soft:#f5ecd6; --line:rgba(11,11,11,.13);
+  --panel:#0b0b0b; --on-panel:var(--cream); --accent:var(--blue);
+  --fh:"Bricolage Grotesque",system-ui,sans-serif; --fb:"DM Sans",system-ui,sans-serif; --fm:"DM Mono",ui-monospace,monospace;
+  --r:28px; --max:1280px; --ease:cubic-bezier(.22,1,.36,1); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141116;--ink:var(--cream);--muted:#cdbfcd;--card:#1e1a21;--soft:#1e1a21;--line:rgba(255,248,231,.14);--panel:#231e27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141116;--ink:var(--cream);--muted:#cdbfcd;--card:#1e1a21;--soft:#1e1a21;--line:rgba(255,248,231,.14);--panel:#231e27;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:var(--fb);font-size:17px;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+h1,h2,h3,h4{font-family:var(--fh)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.kicker{font-family:var(--fm);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+/* header */
+header{position:fixed;left:0;right:0;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:12px}
+.logo{font-family:var(--fh);font-weight:800;font-size:28px;letter-spacing:-.04em;display:flex;align-items:baseline}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:2px;transition:transform .5s var(--ease)}
+.logo:hover i{transform:translateY(-14px) scale(1.5)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.chipbtn{height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:transform .3s var(--ease)}
+.chipbtn:hover{transform:translateY(-2px)}
+#themeBtn{font-size:18px;padding:0 12px}#themeBtn .sun{display:none}
+:root[data-theme="dark"] #themeBtn .sun{display:inline}:root[data-theme="dark"] #themeBtn .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #themeBtn .sun{display:inline}:root:not([data-theme="light"]) #themeBtn .moon{display:none}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);font-weight:700;padding:14px 14px 14px 24px;border-radius:999px;font-size:15px;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover:before{transform:none}.btn:hover{color:var(--black)}
+.btn .ic{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--black);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+.btn:hover .ic{background:var(--black);color:var(--cream);transform:rotate(45deg)}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:0 0;transform:scaleX(0);z-index:60}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s;opacity:0}
+#cur span{color:var(--black);font-weight:700;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .3s}
+#cur.big{width:100px;height:100px;margin:-50px 0 0 -50px}#cur.big span{opacity:1}
+@media (pointer:fine){[data-cursor],[data-cursor] *{cursor:none!important}}
+
+/* hero */
+.hero{padding:170px 0 50px}
+.hero h1{font-size:clamp(64px,13vw,210px);font-weight:800;letter-spacing:-.065em;line-height:.85}
+.hero h1 i{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--accent);margin-left:.04em}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:34px}
+.hero p{max-width:520px;font-size:20px;color:var(--muted)}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count span{font-family:var(--fh);font-weight:800;font-size:15px;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.count b{font-size:22px;margin-right:4px}
+
+/* filters */
+.filters{position:sticky;top:80px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:16px 0;background:var(--bg)}
+.pill{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.pill:hover{transform:translateY(-2px);border-color:var(--ink)}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* case list */
+.list{padding:10px 0 120px;display:flex;flex-direction:column;gap:18px}
+.cs{border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:background .5s,border-color .5s,transform .6s var(--ease)}
+.cs.hide{display:none}
+.cs:not(.open):hover{transform:translateY(-4px)}
+.cs.open{background:var(--tint);border-color:transparent;color:var(--black)}
+.cs-head{width:100%;display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:30px 34px;position:relative}
+.cs-num{font-family:var(--fm);font-size:14px;color:var(--muted)}
+.cs.open .cs-num{color:rgba(11,11,11,.6)}
+.cs-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cs-tags i{font-style:normal;font-family:var(--fm);font-size:12px;padding:4px 10px;border-radius:99px;background:var(--soft)}
+.cs.open .cs-tags i{background:rgba(255,255,255,.55)}
+.cs-name{display:block;font-family:var(--fh);font-weight:800;font-size:clamp(38px,5.4vw,80px);letter-spacing:-.055em;line-height:.95;transition:transform .7s var(--ease),color .3s}
+.cs:not(.open) .cs-head:hover .cs-name{transform:translateX(14px)}
+.cs-line{display:block;font-family:var(--fh);font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;margin-top:10px;color:var(--muted)}
+.cs.open .cs-line{color:rgba(11,11,11,.75)}
+.cs-more{display:inline-flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap;padding:12px 12px 12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.cs-more em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--black);display:grid;place-items:center;font-size:20px;transition:transform .6s var(--ease)}
+.cs.open .cs-more{background:var(--black);color:var(--cream)}
+.cs.open .cs-more em{transform:rotate(135deg);background:var(--cream)}
+.cs-head:hover .cs-more em{transform:rotate(90deg)}
+.cs.open .cs-head:hover .cs-more em{transform:rotate(225deg)}
+.cs-peek{position:absolute;right:220px;top:50%;width:130px;height:130px;margin-top:-65px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:15px;text-align:center;line-height:1.1;color:var(--black);transform:scale(0) rotate(-30deg);transition:transform .7s var(--ease);pointer-events:none;padding:14px}
+.cs:not(.open) .cs-head:hover .cs-peek{transform:scale(1) rotate(-8deg)}
+
+.cs-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease)}
+.cs.open .cs-body{grid-template-rows:1fr}
+.cs-body>div{overflow:hidden}
+.cs-inner{display:grid;grid-template-columns:260px 1fr;gap:50px;padding:10px 34px 44px 138px}
+.facts{position:sticky;top:160px;align-self:start;display:flex;flex-direction:column;gap:16px}
+.facts div{border-top:1.5px solid rgba(11,11,11,.18);padding-top:10px}
+.facts small{display:block;font-family:var(--fm);font-size:12px;opacity:.65}
+.facts b{font-family:var(--fh);font-size:17px;line-height:1.3}
+.facts a{text-decoration:underline;text-underline-offset:3px}
+.story{max-width:680px}
+.story .lead{font-family:var(--fh);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-bottom:28px}
+.chap{margin-bottom:26px}
+.chap h4{font-size:22px;letter-spacing:-.03em;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.chap h4:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--black);flex:0 0 10px}
+.story blockquote{font-family:var(--fh);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.12;margin:30px 0;padding:26px 28px;border-radius:22px;background:var(--black);color:var(--cream)}
+.story blockquote small{display:block;font-family:var(--fm);font-weight:400;font-size:13px;letter-spacing:0;margin-top:14px;opacity:.7}
+.result{margin-top:30px;padding:24px 26px;border-radius:22px;background:rgba(255,255,255,.6)}
+.result small{font-family:var(--fm);font-size:12px;opacity:.7}
+.result p{font-family:var(--fh);font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:6px}
+.cms{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:14.5px;background:rgba(255,255,255,.55);border-radius:16px;overflow:hidden}
+.cms th,.cms td{text-align:left;padding:10px 12px;vertical-align:top;border-bottom:1px solid rgba(11,11,11,.1)}
+.cms th{font-family:var(--fm);font-size:12px;font-weight:500;background:rgba(11,11,11,.06)}
+.cms td:first-child{font-family:var(--fh);font-weight:800;white-space:nowrap}
+.limits{list-style:none;display:grid;gap:10px;margin-top:12px}
+.limits li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.55)}
+.limits b{font-family:var(--fh)}
+.cs-close{margin-top:26px;font-weight:700;border-bottom:2px solid var(--black)}
+
+/* cta */
+.cta{background:var(--panel);color:var(--on-panel);border-radius:var(--r);margin:0 20px 30px;padding:110px 0;text-align:center}
+.cta h2{font-size:clamp(42px,7vw,110px);font-weight:800;letter-spacing:-.055em;line-height:.93;margin-bottom:36px}
+.cta h2 span{color:var(--lav)}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.lav{background:var(--lav);color:var(--black)}.btn.lav .ic{background:var(--black);color:var(--cream)}
+.btn.light{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(255,248,231,.4)}
+footer{padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:130px}
+  .cs-head{grid-template-columns:1fr;gap:14px;padding:24px 20px}
+  .cs-num{display:none}
+  .cs-more{justify-self:start}
+  .cs-peek{display:none}
+  .cs-inner{grid-template-columns:1fr;gap:24px;padding:0 20px 34px}
+  .facts{position:static;display:grid;grid-template-columns:1fr 1fr}
+  .cms{font-size:13px}.cms td:first-child{white-space:normal}
+  .cta{margin:0 10px 20px;padding:80px 0}
+  .filters{top:80px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="cur"><span></span></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">yesha<i></i></a>
+    <div class="nav-r">
+      <button class="chipbtn" id="themeBtn" aria-label="Toggle dark mode"><span class="sun">☀</span><span class="moon">☾</span></button>
+      <a class="chipbtn" href="index.html#work">← Back to portfolio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">Case studies</span>
+      <h1>The stories<br>behind the sites<i></i></h1>
+      <div class="hero-row">
+        <p>Six projects, one short story each: what the client needed, what I built, and how it turned out. Each one takes about two minutes to read.</p>
+        <div class="count"><span><b>3</b>WordPress</span><span><b>2</b>Shopify</span><span><b>1</b>Webflow</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" id="filters">
+      <button class="pill on" data-f="all">All stories</button>
+      <button class="pill" data-f="wordpress">WordPress</button>
+      <button class="pill" data-f="shopify">Shopify</button>
+      <button class="pill" data-f="webflow">Webflow</button>
+    </div>
+
+    <div class="list">
+
+      <!-- 01 -->
+      <article class="cs rv" id="teach-your-child-to-read" data-cat="wordpress" style="--tint:#D9BCD6">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">01</span>
+          <span><span class="cs-tags"><i>WordPress</i><i>Divi</i><i>Migration</i></span>
+            <span class="cs-name">Teach Your Child to Read</span>
+            <span class="cs-line">From Weebly to WordPress, without losing what worked</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">Weebly → WordPress</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>WordPress + Divi</b></div>
+            <div><small>What I did</small><b>Weebly to WordPress migration, Divi build</b></div>
+            <div><small>Worked with</small><b>The client's designer</b></div>
+            <div><small>Website</small><b><a href="https://teachyourchildtoread.com" target="_blank" rel="noopener">teachyourchildtoread.com ↗</a></b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">Teach Your Child to Read is a reading program for children. Its website lived on Weebly, which is fine for getting started but gets tight as a business grows: limited layouts, limited control, and not much room to add anything new.</p>
+            <div class="chap"><h4>The move</h4><p>I rebuilt the whole site in WordPress with the Divi builder. Every page and every piece of content came across, and the client's designer and I worked side by side: they created the look, and I turned it into real, working pages.</p></div>
+            <div class="chap"><h4>Keeping a long-distance project close</h4><p>We were thousands of miles apart, so I made sure it never felt that way. We talked over Skype and Zoom, and at the end of every workday I sent an update with screenshots and short videos of what I'd built. Nobody ever had to wonder where things stood.</p></div>
+            <div class="chap"><h4>Why Divi</h4><p>It gives the client a visual editor. They can change text, swap images and add pages themselves, without waiting on a developer for every small change.</p></div>
+            <blockquote>"I was able to trust her completely early on because she presents in an honest manner and conducts her business with such integrity."<small>Founder, Teach Your Child to Read</small></blockquote>
+            <div class="result"><small>How it turned out</small><p>The new site launched on WordPress, and the client liked it so much they hired me again straight away, for the Groff Landscape Design website. We've now worked together for over a year.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- 02 -->
+      <article class="cs rv" id="groff-landscape-design" data-cat="wordpress" style="--tint:#c9e8c2">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">02</span>
+          <span><span class="cs-tags"><i>WordPress</i><i>Divi</i><i>Built from scratch</i></span>
+            <span class="cs-name">Groff Landscape Design</span>
+            <span class="cs-line">Starting with nothing online</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">Zero to online</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>WordPress + Divi</b></div>
+            <div><small>What I did</small><b>Full website from scratch, Developments section</b></div>
+            <div><small>Starting point</small><b>No website, no online presence</b></div>
+            <div><small>Website</small><b><a href="https://grofflandscapedesign.com" target="_blank" rel="noopener">grofflandscapedesign.com ↗</a></b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">This one started from scratch, in the most literal way. Groff Landscape Design had no website and no online presence at all. Their gardens were beautiful, but unless you had seen one in person, you would never know.</p>
+            <div class="chap"><h4>Starting from zero</h4><p>Groff Landscape Design needed a website that could do what word of mouth couldn't: show their work to people who had never met them.</p></div>
+            <div class="chap"><h4>What I built</h4><p>The whole site, from the first page to the last, in WordPress with Divi. The layouts lead with big photos, because in landscape design the pictures do the selling. I also added a Developments section, so their larger development projects get room of their own instead of being squeezed in with smaller jobs.</p></div>
+            <div class="chap"><h4>Easy to keep growing</h4><p>Because it's built in Divi, the team can add new projects and photos with a drag-and-drop editor. The portfolio grows every time they finish a garden, no developer needed.</p></div>
+            <div class="result"><small>How it turned out</small><p>For the first time, Groff has a home online: one link to send to every new lead, and a portfolio that keeps getting better with every project.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- 03 -->
+      <article class="cs rv" id="gec-transfers" data-cat="wordpress" style="--tint:#38B6FF">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">03</span>
+          <span><span class="cs-tags"><i>WordPress</i><i>Figma</i><i>Brand</i><i>Rezdy</i></span>
+            <span class="cs-name">GEC Transfers</span>
+            <span class="cs-line">A transport company, built from a blank page</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">Brand → Figma → Live</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>WordPress + Rezdy bookings</b></div>
+            <div><small>What I did</small><b>Brand guidelines, Figma design, full WordPress build</b></div>
+            <div><small>Bookings</small><b>Researched, chose and set up Rezdy</b></div>
+            <div><small>Relationship</small><b>Two years</b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">GEC Transfers came to me with a business and nothing else: no brand guidelines, no design, no website. So we started at the very beginning.</p>
+            <div class="chap"><h4>Brand first</h4><p>Before a single page existed, I put together brand guidelines: colours, fonts, how the logo is used, the feel of the photos. That gave everything after it something solid to stand on.</p></div>
+            <div class="chap"><h4>Then Figma, and lots of it</h4><p>I designed the whole site on a Figma board, so the client could see every page, leave comments and change their mind before anything was built. And they did change their minds, many times. That's exactly what Figma is for: moving a box in a design costs minutes, moving it in a live website costs days.</p></div>
+            <div class="chap"><h4>The hard part: bookings</h4><p>A transfer company runs on its booking system: vehicles, routes, prices, dates. WordPress has plenty of fleet and transport plugins, and most of them look great on their sales page. So I did the homework. I compared the options, read what real users said in the reviews, and went through each plugin's documentation to see what it could actually do. Only then did I pick the one that fit how GEC really works. The winner was Rezdy.</p></div>
+            <div class="chap"><h4>Building it</h4><p>With the design signed off and the right booking system chosen, I built the whole site in WordPress, from the homepage to the booking flow.</p></div>
+            <div class="result"><small>How it turned out</small><p>GEC went from no brand and no website to a complete site customers can book from, with one consistent look everywhere it shows up. The project turned into a two-year working relationship.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- 04 -->
+      <article class="cs rv" id="caldera-lab" data-cat="shopify" style="--tint:#e6dccb">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">04</span>
+          <span><span class="cs-tags"><i>Shopify</i><i>Liquid</i></span>
+            <span class="cs-name">Caldera Lab</span>
+            <span class="cs-line">A clean store for a clean-skincare brand</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">Premium, but fast</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>Shopify</b></div>
+            <div><small>What I did</small><b>Custom Liquid development, apps and payments</b></div>
+            <div><small>Focus</small><b>Product pages that answer real questions</b></div>
+            <div><small>Website</small><b><a href="https://calderalab.com" target="_blank" rel="noopener">calderalab.com ↗</a></b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">Caldera Lab makes skincare for men. Their customers want straightforward answers: what does it do, is it right for me, and how fast can I get it? The store needed to feel as simple and premium as the products.</p>
+            <div class="chap"><h4>The challenge</h4><p>Skincare is a tough sell online. You can't smell it, feel it or try it, so the product page has to do the job a good shop assistant would: explain what it is, who it's for and how to use it, quickly, on a phone. And it has to do all that while still feeling premium.</p></div>
+            <div class="chap"><h4>What I did</h4><p>I worked directly in Shopify's Liquid code rather than settling for what the theme allowed out of the box. That let me shape the product pages around what shoppers actually ask about, like ingredients, routine and results, without piling on extra apps. I also set up the apps and payment gateways the store needed, keeping the list short so the pages stay quick.</p></div>
+            <div class="result"><small>How it turned out</small><p>Caldera Lab got a store that feels like the brand: clean, calm and easy to buy from, with product pages built around the questions customers actually ask.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- 05 -->
+      <article class="cs rv" id="printberry" data-cat="shopify" style="--tint:#ffb3d1">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">05</span>
+          <span><span class="cs-tags"><i>Shopify</i><i>Custom app</i><i>DTF printing</i></span>
+            <span class="cs-name">Printberry</span>
+            <span class="cs-line">The app that was taking a cut of every sale</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">0% cut per sale</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>Shopify</b></div>
+            <div><small>What I did</small><b>Built a custom product customiser plugin</b></div>
+            <div><small>Replaced</small><b>A paid app that took a % of every sale</b></div>
+            <div><small>Revenue share now</small><b>None</b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">Printberry is a DTF (direct-to-film) printing business, and its Shopify store leaned on one feature above all: the product customiser.</p>
+            <div class="chap"><h4>The feature everything depended on</h4><p>Customers could see their design on a blank white product and play with it, changing the colour, font, size and more, before ordering. That customiser came from a third-party app. It worked. The catch: the app took a percentage of every single sale. The more Printberry sold, the more it paid.</p></div>
+            <div class="chap"><h4>A strange way to be punished for growing</h4><p>A one-off cost you can plan around. A cut of every order is different: it grows when you grow, and it never stops.</p></div>
+            <div class="chap"><h4>So we built Printberry its own</h4><p>I developed a custom customiser plugin for the store. Customers still get a live preview of their design on the product and can change the colour, font, size and more, just like before, but now without any revenue share. Printberry owns it outright: no percentage, no surprise fees, and no waiting on someone else's update when they want something changed.</p></div>
+            <div class="chap"><h4>Made to measure</h4><p>Because it was built just for Printberry, it does exactly what the store needs and nothing it doesn't, which keeps the store lean.</p></div>
+            <div class="result"><small>How it turned out</small><p>Every sale now stays with Printberry. Every order since has been money they keep.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- 06 -->
+      <article class="cs rv" id="great-dwellings" data-cat="webflow" style="--tint:#ffd98a">
+        <button class="cs-head" aria-expanded="false" data-cursor="Read">
+          <span class="cs-num">06</span>
+          <span><span class="cs-tags"><i>Webflow</i><i>CMS</i><i>SEO</i></span>
+            <span class="cs-name">Great Dwellings</span>
+            <span class="cs-line">A website the team can run without a developer</span></span>
+          <span class="cs-more"><span class="t">Read the story</span><em>+</em></span>
+          <span class="cs-peek">5 CMS collections</span>
+        </button>
+        <div class="cs-body"><div><div class="cs-inner">
+          <aside class="facts">
+            <div><small>Platform</small><b>Webflow CMS</b></div>
+            <div><small>What I did</small><b>Design and build, CMS structure, SEO fields</b></div>
+            <div><small>CMS</small><b>5 collections, linked by reference fields</b></div>
+            <div><small>Website</small><b><a href="https://www.greatdwellings.com" target="_blank" rel="noopener">greatdwellings.com ↗</a></b></div>
+          </aside>
+          <div class="story">
+            <p class="lead">Great Dwellings needed a site that looked polished on day one and stayed fresh for years. The real goal: when a new project finishes, the team adds it themselves in minutes, with no developer and no broken layouts.</p>
+            <div class="chap"><h4>Build the content, not just the pages</h4><p>Instead of designing each page by hand, I set up Webflow CMS collections. Each collection is like a smart form: the team fills in the fields, and Webflow drops the content into a page that's already designed.</p>
+              <table class="cms">
+                <thead><tr><th>Collection</th><th>Key fields</th><th>What it powers</th></tr></thead>
+                <tbody>
+                  <tr><td>Projects</td><td>Name, slug, location, year, cover image, gallery (multi-image), summary, rich-text story, featured (switch), category (reference)</td><td>Project pages, the portfolio grid, the homepage "featured" row</td></tr>
+                  <tr><td>Categories</td><td>Name, slug, short description, colour</td><td>Filter buttons and category pages</td></tr>
+                  <tr><td>Team</td><td>Name, role, photo, short bio, order number</td><td>The About page team grid</td></tr>
+                  <tr><td>Testimonials</td><td>Client name, quote, project (reference), photo</td><td>Quotes on project pages and the homepage</td></tr>
+                  <tr><td>Journal</td><td>Title, slug, date, cover image, author (reference to Team), rich-text body, SEO title and description</td><td>Blog posts with proper Google previews</td></tr>
+                </tbody>
+              </table></div>
+            <div class="chap"><h4>Working around Webflow's limits</h4><p>Webflow is great for design freedom, but its CMS has rules, and part of the job was planning around them from the start:</p>
+              <ul class="limits">
+                <li><b>A Collection List shows only so many items</b> (up to 100 per list), so the portfolio grid uses pagination instead of one endless list.</li>
+                <li><b>Nested lists are capped</b> (only a few items each, and a few per page), so where a project shows its testimonials, I used a reference field and filtered a separate list instead of nesting.</li>
+                <li><b>Multi-image fields hold a limited number of photos</b> (25), so big galleries were split between the gallery field and photos placed in the rich-text story.</li>
+                <li><b>Filters can't do "this OR that" on their own</b>, so category filtering is driven by the Categories collection and a small script.</li>
+                <li><b>Plans cap the total number of CMS items</b>, so I estimated how many projects and posts the team would add each year and recommended the right plan up front.</li>
+              </ul></div>
+            <div class="result"><small>How it turned out</small><p>Adding a new project is now a form to fill in, not a job for a developer. The design stays consistent on every page, because every page is built from the same template, and the site has room to grow for years without hitting a wall.</p></div>
+            <button class="cs-close">Close story ↑</button>
+          </div>
+        </div></div></div>
+      </article>
+
+    </div>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Your project could be<br><span>the next story.</span></h2>
+      <div class="row">
+        <a class="btn lav" href="mailto:yeshathompson87@gmail.com">Email me <span class="ic">→</span></a>
+        <a class="btn light" href="index.html#work">See all my work <span class="ic">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Designed &amp; built by Yesha Thompson</span><a href="index.html">← Back to portfolio</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=JSON.parse(t)}catch{}
+$('#themeBtn').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',JSON.stringify(root.dataset.theme))}catch{}});
+
+let lenis=null;
+if(window.Lenis&&!reduced){lenis=new Lenis({lerp:.1});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+const scrollTo=(el,off=-150)=>lenis?lenis.scrollTo(el,{offset:off,duration:1.1}):window.scrollTo({top:el.getBoundingClientRect().top+scrollY+off,behavior:reduced?'auto':'smooth'});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+/* progress */
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+
+/* open / close stories ("Read the story") */
+function setOpen(cs,open,scroll){cs.classList.toggle('open',open);const h=cs.querySelector('.cs-head');h.setAttribute('aria-expanded',open);
+  h.dataset.cursor=open?'Close':'Read';cs.querySelector('.cs-more .t').textContent=open?'Close story':'Read the story';
+  if(open){history.replaceState(null,'','#'+cs.id);if(scroll)setTimeout(()=>scrollTo(cs),80)}}
+$$('.cs').forEach(cs=>{
+  cs.querySelector('.cs-head').addEventListener('click',()=>setOpen(cs,!cs.classList.contains('open'),true));
+  cs.querySelector('.cs-close').addEventListener('click',()=>{setOpen(cs,false);scrollTo(cs)});
+});
+/* open the story named in the link, e.g. case-studies.html#printberry */
+function openFromHash(){const t=location.hash&&document.getElementById(location.hash.slice(1));
+  if(t&&t.classList.contains('cs')&&!t.classList.contains('open')){t.classList.add('in');setOpen(t,true,false);setTimeout(()=>scrollTo(t),400)}}
+openFromHash();addEventListener('hashchange',openFromHash);
+
+/* filters */
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;$$('.pill').forEach(p=>p.classList.toggle('on',p===b));
+  const f=b.dataset.f;$$('.cs').forEach(cs=>{const ok=f==='all'||cs.dataset.cat===f;cs.classList.toggle('hide',!ok);if(ok)cs.classList.add('in')})});
+
+/* cursor */
+if(fine&&!reduced){const c=$('#cur'),lab=c.querySelector('span');let mx=-100,my=-100,px=-100,py=-100;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c.style.opacity=1},{passive:true});
+  (function loop(){px+=(mx-px)*.2;py+=(my-py)*.2;c.style.transform=`translate(${px}px,${py}px)`;requestAnimationFrame(loop)})();
+  document.addEventListener('pointerover',e=>{const d=e.target.closest('[data-cursor]');if(d){lab.textContent=d.dataset.cursor;c.classList.add('big')}else c.classList.remove('big')});}
+})();
+</script>
+</body>
+</html>
