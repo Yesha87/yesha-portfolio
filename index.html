@@ -239,6 +239,32 @@ kbd{font-family:var(--fm);background:rgba(255,255,255,.15);padding:1px 7px;borde
 .hpin .hprog-wrap{display:flex}
 @media (max-width:980px){.hpin .svc{flex-basis:78vw;padding:24px}.hpin .svc h3{font-size:32px}.hpin .svc p{font-size:15px}}
 
+/* ads & audits: before / after */
+.diff{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:18px;align-items:stretch}
+.dcol{border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:10px}
+.dcol h3{font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-bottom:10px}
+.dcol ul{list-style:none;display:grid;gap:12px}
+.dcol li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.4}
+.dcol li:before{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:-1px}
+.before{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.before h3{color:var(--ink);opacity:.55}
+.before li:before{content:"✕";background:var(--soft);color:var(--muted)}
+.after{background:var(--panel);color:var(--on-panel);box-shadow:0 40px 70px -40px rgba(0,0,0,.55)}
+.after .tl{color:var(--lav)}
+.after li:before{content:"✓";background:var(--blue);color:var(--black)}
+.dmid{display:grid;place-items:center}
+.dmid span{width:64px;height:64px;border-radius:50%;background:var(--lav);color:var(--black);display:grid;place-items:center;font-size:26px;font-weight:800;animation:nudge 2.4s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.dsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;counter-reset:ds}
+.dsteps div{border-radius:20px;padding:18px;background:var(--card);border:1px solid var(--line);position:relative;transition:transform .5s var(--ease),background .3s}
+.dsteps div:hover{transform:translateY(-6px);background:var(--lav);color:var(--black)}
+.dsteps div:before{counter-increment:ds;content:"0" counter(ds);font-family:var(--fm);font-size:12px;color:var(--muted);display:block;margin-bottom:8px}
+.dsteps div:hover:before{color:var(--black)}
+.dsteps b{display:block;font-family:var(--fh);font-size:22px;letter-spacing:-.03em;line-height:1.05}
+.dsteps span{font-size:14px;color:var(--muted)}
+.dsteps div:hover span{color:var(--black)}
+@media (max-width:980px){.diff{grid-template-columns:minmax(0,1fr)}.dmid span{transform:rotate(90deg);animation:none}.dcol{padding:26px}.dsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.dsteps div:last-child{grid-column:span 2}}
+
 /* work */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
 .pill{padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:background .3s,color .3s,transform .3s var(--ease),border-color .3s}
@@ -665,10 +691,52 @@ footer{padding:80px 0 30px}
     <div class="wrap hprog-wrap"><div class="hprog"><i id="hprogI"></i></div><span class="mono">keep scrolling →</span></div>
   </section>
 
+  <!-- ADS & AUDITS: THE DIFFERENCE -->
+  <section class="sec" id="difference">
+    <div class="wrap">
+      <span class="kicker">03 — Ads &amp; audits</span>
+      <div class="sec-head"><h2 class="h-xl split">The difference it makes<span class="da"></span></h2><p class="rv" style="max-width:380px;color:var(--muted)">Same budget, same product. What changes is the thinking behind the ads and the page they send people to.</p></div>
+      <div class="diff">
+        <div class="dcol before rv">
+          <span class="tl">Before · guessing</span>
+          <h3>Ads made on a hunch</h3>
+          <ul>
+            <li>Creative ideas picked by gut feeling</li>
+            <li>The same ad running until it burns out</li>
+            <li>Openings people scroll straight past</li>
+            <li>A landing page that doesn't match the ad</li>
+            <li>Slow, cluttered pages with too many choices</li>
+            <li>No plan for what to test next</li>
+          </ul>
+        </div>
+        <div class="dmid rv" aria-hidden="true"><span>→</span></div>
+        <div class="dcol after rv">
+          <span class="tl">After · research, briefs &amp; audits</span>
+          <h3>Ads built on evidence</h3>
+          <ul>
+            <li>Angles found by studying the brand and its competitors</li>
+            <li>Fresh creative on a steady testing plan</li>
+            <li>Hooks and scripts written for the first three seconds</li>
+            <li>A landing page that carries the ad's message through</li>
+            <li>An audited, faster page with one clear next step</li>
+            <li>Performance data decides what we test next</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dsteps rv">
+        <div><b>Research</b><span>brand, competitors, audience</span></div>
+        <div><b>Brief</b><span>hooks, scripts, visual references</span></div>
+        <div><b>Build</b><span>ads and matching landing pages</span></div>
+        <div><b>Audit</b><span>speed, SEO and conversion checks</span></div>
+        <div><b>Test &amp; learn</b><span>data shapes the next round</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- WORK -->
   <section class="sec" id="work">
     <div class="wrap">
-      <span class="kicker">03 — Selected work</span>
+      <span class="kicker">04 — Selected work</span>
       <div class="sec-head"><h2 class="h-xl split">Sites I've built<span class="da"></span></h2></div>
       <div class="filters rv" id="filters">
         <button class="pill on" data-f="all">All</button>
@@ -689,7 +757,7 @@ footer{padding:80px 0 30px}
   <!-- CASE STUDIES -->
   <section class="sec cases" id="case-studies">
     <div class="wrap">
-      <span class="kicker">04 — Case studies</span>
+      <span class="kicker">05 — Case studies</span>
       <div class="sec-head"><h2 class="h-xl split">Behind the build<span class="da"></span></h2>
         <a class="btn mag rv" href="case-studies.html"><span class="roll" data-r>All case studies</span><span class="ic"><i>↗</i><i>↗</i></span></a></div>
       <div class="ctabs rv" id="ctabs"><button class="ctab on" data-i="0">GEC Transfers</button><button class="ctab" data-i="1">Printberry</button><button class="ctab" data-i="2">Great Dwellings</button><button class="ctab" data-i="3">Teach Your Child to Read</button><button class="ctab" data-i="4">Groff Landscape Design</button><button class="ctab" data-i="5">Caldera Lab</button></div>
@@ -786,7 +854,7 @@ footer{padding:80px 0 30px}
   <!-- EXPERIENCE -->
   <section class="sec" id="experience">
     <div class="wrap">
-      <span class="kicker">05 — Experience</span>
+      <span class="kicker">06 — Experience</span>
       <div class="sec-head"><h2 class="h-xl split">8+ years, fully remote<span class="da"></span></h2></div>
       <div class="exp-grid">
         <div class="yrs rv"><b><span data-count="8">0</span><em>+</em></b><p>years designing and developing websites for brands and businesses around the world.</p></div>
@@ -803,7 +871,7 @@ footer{padding:80px 0 30px}
   <section class="contact" id="contact">
     <div class="glow" id="glow"></div>
     <div class="wrap">
-      <span class="kicker" style="justify-content:center;color:rgba(255,248,231,.65)">06 — Contact</span>
+      <span class="kicker" style="justify-content:center;color:rgba(255,248,231,.65)">07 — Contact</span>
       <h2>Got a project in mind?<br>Let's <span class="typed" id="typed">build</span><span class="caret"></span> it<span class="da"></span></h2>
       <div class="cta-row">
         <a class="btn lav mag" href="mailto:yeshathompson87@gmail.com"><span class="roll" data-r>Email me</span><span class="ic"><i>→</i><i>→</i></span></a>
@@ -877,7 +945,7 @@ const PROJECTS=[
 // first 6 shown = one of each platform, so visitors see the range straight away
 const FEATURED=['Galia Lahav','Squadwear','Great Dwellings','Chocochips','Codeglo','Caldera Lab'];
 PROJECTS.sort((a,b)=>{const ia=FEATURED.indexOf(a.name),ib=FEATURED.indexOf(b.name);return (ia<0?99:ia)-(ib<0?99:ib)});
-const TOOLS=['WordPress','Shopify','Webflow','Wix Studio','GHL','Figma','Adobe tools','ClickFunnels','Squarespace','Claude Code','Codex','Vercel','React','Next.js','Elementor','Divi','Zapier','Make.com','Zoho'];
+const TOOLS=['WordPress','Shopify','Webflow','Ad strategy','Wix Studio','GHL','Figma','App development','Adobe tools','ClickFunnels','Creative briefs','Squarespace','Claude Code','Codex','Site audits','Vercel','React','Next.js','Landing pages','Elementor','Divi','Zapier','Make.com','Zoho'];
 const ROLES=['Shopify Builder','Web Developer','Designer','Full Stack Developer','WordPress Pro','SEO Nerd'];
 
 /* Mock full-length page for each project. To use a real screenshot instead,
@@ -1197,7 +1265,7 @@ const ct=$('.contact'),gl=$('#glow');ct.addEventListener('pointermove',e=>{const
 /* ---------- physics toolkit ---------- */
 function physics(){
   const pit=$('#pit'),bgs=['#D9BCD6','#38B6FF','#FFF8E7','#b996b5','#ffffff'];
-  const els=TOOLS.slice(0,14).map((t,i)=>{const s=document.createElement('span');s.className='pill2';s.textContent=t;s.style.background=bgs[i%bgs.length];s.style.border='2px solid #0b0b0b';pit.appendChild(s);return s});
+  const els=TOOLS.slice(0,16).map((t,i)=>{const s=document.createElement('span');s.className='pill2';s.textContent=t;s.style.background=bgs[i%bgs.length];s.style.border='2px solid #0b0b0b';pit.appendChild(s);return s});
   if(!window.Matter||reduced){els.forEach(e=>{e.style.position='relative';e.style.display='inline-block';e.style.margin='6px'});pit.style.padding='52px 16px 16px';pit.style.height='auto';return}
   const {Engine,Bodies,Composite,Mouse,MouseConstraint,Runner,Body}=Matter;let started=false;
   new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;start()}},{threshold:.3}).observe(pit);
