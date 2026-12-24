@@ -93,9 +93,11 @@ figure{margin:0}
 .refs video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:var(--deep)}
 figcaption,.refs footer{font-weight:700;font-size:20px;margin-top:12px;line-height:1.35}
 figcaption span,.refs footer span{display:block;font-weight:500;font-size:16px}
-blockquote{margin:0;align-self:start;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(24px,3vw,44px)}
+.side .go{margin-top:24px}
+blockquote{margin:0;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(24px,3vw,44px)}
 blockquote .q{font:400 clamp(26px,2.9vw,42px)/1.14 var(--display);color:var(--red);margin-bottom:18px;text-wrap:balance}
 .refs footer{margin-top:22px}
+blockquote a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700}blockquote a:hover{color:var(--red)}
 
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 
@@ -109,7 +111,8 @@ html:has(dialog[open]){overflow:hidden}
 .ice .hang{position:absolute;left:0;top:0;width:100%;height:78px}
 .ice .drift{position:absolute;left:0;bottom:-1px;width:100%;height:84px}
 .ice h2{font-size:clamp(28px,4.2vw,42px);grid-column:1/-1}
-.ice ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:8px}
+.ice ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:8px;align-content:start}
+.ice em{display:block;line-height:1.35}
 .ice li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:7px 18px;border-radius:14px;text-decoration:none;background:linear-gradient(100deg,#0d3f69e6,#15568ae0);box-shadow:inset 0 1.5px 0 #d9f4ff99,inset 0 0 0 1px #bfe8ff38;transition:transform .25s,background .2s}
 .ice li a:hover{transform:translateX(8px);background:var(--red)}
 .ice li b{display:block;font-size:18px;line-height:1.3}.ice li em{font-style:normal;font-size:15px}
@@ -142,7 +145,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:820px){
  header .hide{display:none}
  .hello{grid-template-columns:minmax(0,1fr)}
- .refs{grid-template-columns:repeat(2,minmax(0,1fr))}blockquote{grid-column:1/-1}
+ .refs{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-column:1/-1}
  #gifts{grid-template-columns:repeat(2,minmax(0,1fr))}
  h1{font-size:17vw}h1 span{display:block}#newyear h2{font-size:13vw;white-space:normal}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}.facts dd{font-size:36px}
@@ -196,25 +199,26 @@ html:has(dialog[open]){overflow:hidden}
 
     <h3 class="sub">Open a present, see what I make</h3>
     <div id="gifts">
-      <button class="gift" id="wp" aria-haspopup="dialog" aria-expanded="true"><i></i><b>WordPress sites</b><span>Custom and child themes, built with Elementor, Divi and Beaver Builder.</span></button>
-      <button class="gift" aria-expanded="true"><i></i><b>Shopify stores</b><span>Stores from scratch, with apps, payments, products and my own Liquid code.</span></button>
-      <button class="gift" aria-expanded="true"><i></i><b>Apps and AI builds</b><span>React and Next.js: logins, dashboards, AI features and API integrations.</span></button>
-      <button class="gift" aria-expanded="true"><i></i><b>SEO and automation</b><span>Easy to find on Google and in AI search, with Zapier, Make.com, GHL and Zoho.</span></button>
+      <button class="gift" aria-haspopup="dialog" id="wp" aria-expanded="true"><i></i><b>WordPress sites</b><span>Custom and child themes, built with Elementor, Divi and Beaver Builder.</span></button>
+      <button class="gift" aria-haspopup="dialog" aria-expanded="true"><i></i><b>Shopify stores</b><span>Stores from scratch, with apps, payments, products and my own Liquid code.</span></button>
+      <button class="gift" aria-haspopup="dialog" aria-expanded="true"><i></i><b>Apps and AI builds</b><span>React and Next.js: logins, dashboards, AI features and API integrations.</span></button>
+      <button class="gift" aria-haspopup="dialog" aria-expanded="true"><i></i><b>SEO and automation</b><span>Easy to find on Google and in AI search, with Zapier, Make.com, GHL and Zoho.</span></button>
     </div>
 
     <h3 class="sub">Kind words from clients</h3>
     <div class="refs">
       <figure><video controls playsinline preload="none" poster="../videos/paz-poster.jpg" src="../videos/paz-review.mp4" aria-label="Video review from Paz"></video><figcaption>Paz <span>Video review, 0:38</span></figcaption></figure>
       <figure><video controls playsinline preload="none" poster="../videos/andres-poster.jpg" src="../videos/andres-review.mp4" aria-label="Video review from Andres"></video><figcaption>Andres <span>Video review, 0:56</span></figcaption></figure>
-      <blockquote>
+      <div class="side"><blockquote>
         <p class="q">“Yesha’s exceptional skills do not begin to describe her character.”</p>
-        <p>I have had the pleasure of working with Yesha for over a year. For our first project together, she developed my website (teachyourchildtoread.com). She did such a beautiful job, I hired her to develop my client’s website as well (grofflandscapedesign.com).</p>
         <footer>Mary Follin <span>teachyourchildtoread.com</span></footer>
+        <a href="https://drive.google.com/file/d/13WBGA9zqAaeLQiXQAYdOFVRrKcu-lNA7/view?usp=sharing" target="_blank" rel="noopener">Read the full letter (PDF)</a>
       </blockquote>
-    </div>
     <div class="go">
       <a class="pill" href="https://yesha87.github.io/yesha-portfolio/index.html">See my portfolio</a>
       <a class="pill ghost" href="https://yesha87.github.io/yesha-portfolio/ai-world.html">Visit my AI World</a>
+    </div>
+      </div>
     </div>
   </div>
   <svg class="cap b" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#b5122a" d="M0 0H1440V60C1220 134 980 138 700 74S200 10 0 70z"/></svg>
@@ -231,7 +235,7 @@ html:has(dialog[open]){overflow:hidden}
   <svg class="hang" viewBox="0 0 860 78" preserveAspectRatio="none" aria-hidden="true"><path fill="#cdeeff" opacity=".55" d="M0 0H860V20Q846 22 842 59Q836 22 823 20Q812 22 806 65Q802 22 790 20Q772 22 768 49Q762 22 745 20Q734 22 729 44Q724 22 713 20Q703 22 698 65Q693 22 683 20Q668 22 664 43Q658 22 644 20Q630 22 626 73Q620 22 607 20Q592 22 586 57Q582 22 566 20Q554 22 548 46Q544 22 531 20Q517 22 512 53Q507 22 493 20Q483 22 478 56Q473 22 463 20Q449 22 444 52Q439 22 425 20Q412 22 408 59Q402 22 390 20Q376 22 370 63Q366 22 351 20Q340 22 335 61Q330 22 319 20Q303 22 298 72Q293 22 277 20Q264 22 258 51Q254 22 240 20Q226 22 222 70Q216 22 203 20Q189 22 184 45Q179 22 165 20Q150 22 146 40Q140 22 126 20Q112 22 106 76Q102 22 87 20Q72 22 68 72Q62 22 48 20Q35 22 30 66Q25 22 12 20Q11 22 6 58Q1 22 0 20z"/><path fill="#fff" d="M0 0H860V13Q840 15 834 38Q830 15 809 13Q792 15 788 31Q782 15 766 13Q748 15 742 32Q738 15 719 13Q704 15 700 26Q694 15 680 13Q666 15 660 38Q656 15 641 13Q623 15 618 40Q613 15 595 13Q574 15 568 46Q564 15 542 13Q523 15 518 28Q513 15 494 13Q477 15 472 26Q467 15 450 13Q430 15 424 53Q420 15 399 13Q382 15 377 44Q372 15 355 13Q334 15 329 32Q324 15 303 13Q286 15 282 35Q276 15 260 13Q240 15 234 47Q230 15 209 13Q190 15 185 44Q180 15 161 13Q144 15 139 52Q134 15 117 13Q98 15 93 27Q88 15 69 13Q54 15 50 46Q44 15 30 13Q20 15 15 32Q10 15 0 13z"/></svg>
   <svg class="drift" viewBox="0 0 860 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 84V52C140 22 260 44 420 50S700 6 860 30v54z"/></svg>
   <button class="x" id="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="sitesh">WordPress sites I've built</h2>
+  <h2 id="sitesh"></h2>
   <ul id="wplist"></ul>
   <a class="pill" href="https://yesha87.github.io/yesha-portfolio/index.html#work">See all my work</a>
 </div></dialog>
@@ -252,20 +256,24 @@ const $=i=>document.getElementById(i);
 const vids=[...document.querySelectorAll('.refs video')];
 vids.forEach(v=>v.onplay=()=>{vids.forEach(o=>o!==v&&o.pause());if(on)$('music').click()});
 
-// The WordPress present opens a list of live sites
-$('wplist').innerHTML=[
- ['Produce to Plate','https://producetoplate.com/'],
- ['Stay Well Adjusted','https://staywelladjusted.com/'],
- ['Galia Lahav','https://www.galialahav.com/'],
- ['Lohy','https://lohy.com.au/'],
- ['Teach Your Child to Read','https://teachyourchildtoread.com/'],
- ['Groff Landscape Design','https://grofflandscapedesign.com/']
-].map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><em>${u.replace(/^https:\/\/(www\.)?|\/$/g,'')}</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>`).join('');
-const sites=$('sites');
-$('wp').addEventListener('click',()=>setTimeout(()=>sites.open||sites.showModal(),$('still')?.getAttribute('aria-pressed')==='false'?750:0)); // let the lid fly off first
+// Each present opens the same icy pop-up with its own list: [name, small line, link]
+const P='https://yesha87.github.io/yesha-portfolio/',site=(n,u)=>[n,u.replace(/^https:\/\/(www\.)?|\/$/g,''),u];
+const lists=[
+ ["WordPress sites I've built",[site('Produce to Plate','https://producetoplate.com/'),site('Stay Well Adjusted','https://staywelladjusted.com/'),site('Galia Lahav','https://www.galialahav.com/'),
+  site('Lohy','https://lohy.com.au/'),site('Teach Your Child to Read','https://teachyourchildtoread.com/'),site('Groff Landscape Design','https://grofflandscapedesign.com/')]],
+ ["Shopify stores I've built",[site('Caldera Lab','https://calderalab.com/'),site('Squadwear','https://squadwear.com.au/'),site('Sahroo','https://www.sahroo.com/'),
+  ['Printberry','A custom product designer, with no app fee on every sale',P+'case-studies.html#printberry']]],
+ ["Apps and AI builds",[['WordPress to Next.js, moved with AI','A huge site on Sanity CMS, now 2× faster',P+'ai-world.html#migration'],['AI playground','Edit a live site by typing a prompt',P+'ai-world.html#playground'],
+  site('Codeglo','https://www.codeglo.com/'),site('Great Dwellings','https://www.greatdwellings.com/'),site('SV Life','https://sv-life.ru/')]],
+ ["SEO and automation",[['Search rankings kept','Every old link mapped in a full site move, 0 broken links after launch',P+'ai-world.html#migration'],['SEO, AEO and GEO','Found on Google, in answer engines and in AI search',P+'index.html#services'],
+  ['SEO and CRO audits','Screaming Frog crawls, plus a clear list of what to fix',P+'ai-world.html#services'],['Automation and APIs','Zapier, Make.com, GHL and Zoho working together',P+'index.html#services']]]];
+const sites=$('sites');let from;
+document.querySelectorAll('.gift').forEach((el,i)=>el.addEventListener('click',()=>{if(sites.open)return;from=el;const[title,rows]=lists[i];$('sitesh').textContent=title;
+ $('wplist').innerHTML=rows.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><em>${t}</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>`).join('');
+ setTimeout(()=>sites.open||sites.showModal(),$('still')?.getAttribute('aria-pressed')==='false'?750:0)})); // let the lid fly off first
 $('shut').onclick=()=>sites.close();
 sites.onclick=e=>{const b=sites.getBoundingClientRect();if(e.target===sites&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))sites.close()};
-sites.addEventListener('close',()=>$('wp').dispatchEvent(new Event('shut')));
+sites.addEventListener('close',()=>from?.dispatchEvent(new Event('shut')));
 
 // Copy the email; if the browser refuses, select it so it can be copied by hand
 let back;$('mail').onclick=async()=>{let m='Email copied';try{await navigator.clipboard.writeText($('addr').textContent)}catch{getSelection().selectAllChildren($('addr'));m='Selected, now copy it'}
@@ -713,7 +721,7 @@ function presents(){
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(5.4,4.2),new THREE.MeshBasicMaterial({map:glowTex,color:'#4a0412',transparent:true,opacity:.75,depthWrite:false,toneMapped:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.02;S.add(sh);
   el.setAttribute('aria-expanded','false');const it={el,S,g,lid,toy,v:0,p:0,hover:0,open:false};
   el.addEventListener('shut',()=>{it.open=false;el.setAttribute('aria-expanded',false)});
-  el.onclick=()=>{it.open=el.id==='wp'||!it.open;el.setAttribute('aria-expanded',it.open);if(it.open)it.v+=2};
+  el.onclick=()=>{it.open=true;el.setAttribute('aria-expanded',it.open);if(it.open)it.v+=2};
   el.onpointerenter=()=>it.hover=1;el.onpointerleave=()=>it.hover=0;return it});
  grid.classList.add('live');
  let near=false,prev=0,w=0,h=0;const dpr=Math.min(devicePixelRatio,2);new IntersectionObserver(e=>near=e[0].isIntersecting).observe(grid);
