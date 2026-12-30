@@ -92,6 +92,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .sp-dots i{width:6px;height:6px;border-radius:99px;background:rgba(11,11,11,.25);transition:width .5s var(--ease),background .5s}
 .sp-dots i.on{width:22px;background:var(--black)}
 :root[data-theme="dark"] .sp-dots i{background:rgba(255,248,231,.25)}:root[data-theme="dark"] .sp-dots i.on{background:var(--cream)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sp-dots i{background:rgba(255,248,231,.25)}:root:not([data-theme="light"]) .sp-dots i.on{background:var(--cream)}}
 .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 22px 22px;flex:1}
 .meta h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .meta p{color:var(--muted);font-size:15px;margin-top:6px;max-width:52ch}
@@ -99,6 +100,24 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .tags span{font-family:var(--fm);font-size:12px;background:var(--soft);padding:4px 10px;border-radius:99px}
 .open{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:18px;transition:transform .5s var(--ease),background .3s}
 .card:hover .open{transform:rotate(45deg);background:var(--blue);color:var(--black)}
+/* brochure: open layout, no card, just the moving pages */
+.card.bare{background:none;border:0;border-radius:0;overflow:visible;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);align-items:center;gap:24px;padding:30px 0}
+.card.bare:hover{transform:none;box-shadow:none}
+.bare .spread{order:2;background:none!important;aspect-ratio:16/9.2;overflow:visible}
+.bare .spread img{width:54%;box-shadow:0 40px 60px -26px rgba(0,0,0,.5)}
+.bare .spread img.pl{transform:translate(-44%,5%) rotate(-8deg) scale(.86)}
+.bare .spread img.pr{transform:translate(44%,6%) rotate(8deg) scale(.86)}
+.bare:hover .spread img.pl{transform:translate(-52%,3%) rotate(-11deg) scale(.86)}
+.bare:hover .spread img.pr{transform:translate(52%,4%) rotate(11deg) scale(.86)}
+.bare .sp-dots{bottom:-8px}
+.bare .meta{order:1;padding:0;flex-direction:column;align-items:flex-start;gap:22px}
+.bare .meta h3{font-size:clamp(34px,3.6vw,56px);line-height:.95}
+.bare .meta p{font-size:16px}
+.bare .open{width:auto;height:auto;border-radius:999px;padding:12px 12px 12px 20px;gap:10px;display:inline-flex;align-items:center;font:700 15px var(--fb)}
+.bare .open:after{content:"↗";width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--black);display:grid;place-items:center}
+.card.bare:hover .open{transform:none;background:var(--ink);color:var(--bg)}
+@media (max-width:980px){.card.bare{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 0}.bare .spread{order:0;aspect-ratio:4/3}.bare .spread img{width:66%}}
+
 /* cta */
 .cta{background:var(--panel);color:var(--on-panel);border-radius:var(--r);margin:60px 20px 0;padding:110px 0 100px;text-align:center;position:relative;overflow:hidden}
 .cta h2{font-size:clamp(44px,7vw,110px);font-weight:800;letter-spacing:-.055em;line-height:.93}
@@ -192,9 +211,21 @@ footer{padding:50px 0 30px}
         <div class="meta"><div><h3>Skin Reveal</h3><p>Seasonal landing page for a skin clinic: three gift packages, clear pricing and a simple path to buy a voucher.</p><div class="tags"><span>Landing page</span><span>Conversion</span><span>Beauty</span></div></div><span class="open">↗</span></div>
       </button>
 
-      <button class="card wide rv" data-cat="print" data-open="golf">
+      <button class="card third rv" data-cat="social" data-open="zilli">
+        <div class="frame sq"><img src="design/zilli-jupiter-chair.jpg" alt="Social ad for a dining chair" loading="lazy"></div>
+        <div class="meta"><div><h3>Product ad</h3><p>Problem-first ad for a furniture brand: lead with the pain, then show the solution.</p><div class="tags"><span>Social ad</span><span>Furniture</span></div></div><span class="open">↗</span></div>
+      </button>
+      <button class="card third rv" data-cat="social" data-open="glickman">
+        <div class="frame sq"><img src="design/glickman-renovations.jpg" alt="Social ad for a renovation company" loading="lazy"></div>
+        <div class="meta"><div><h3>Renovation ad</h3><p>Home renovation ad with strong brand colours and one clear call to action.</p><div class="tags"><span>Social ad</span><span>Home</span></div></div><span class="open">↗</span></div>
+      </button>
+      <button class="card third rv" data-cat="social" data-open="nxl">
+        <div class="frame sq"><img src="design/nxl-world-cup.jpg" alt="Social post for a paintball championship" loading="lazy"></div>
+        <div class="meta"><div><h3>Event post</h3><p>High-energy sports post built around action photography and big type.</p><div class="tags"><span>Social post</span><span>Sport</span></div></div><span class="open">↗</span></div>
+      </button>
+      <button class="card wide bare rv" data-cat="print" data-open="golf">
         <div class="spread" id="spread" role="img" aria-label="YouGolf Tours brochure pages, rotating"></div>
-        <div class="meta"><div><h3>YouGolf Tours brochure</h3><p>A 12-page luxury golf travel brochure in French: destinations, resorts and experiences laid out with calm, premium typography. Click to flip through every page.</p><div class="tags"><span>Print</span><span>Brochure</span><span>12 pages</span><span>Travel</span></div></div><span class="open">↗</span></div>
+        <div class="meta"><div><h3>YouGolf Tours brochure</h3><p>A 12-page luxury golf travel brochure in French: destinations, resorts and experiences laid out with calm, premium typography. Click to flip through every page.</p><div class="tags"><span>Print</span><span>Brochure</span><span>12 pages</span><span>Travel</span></div></div><span class="open">Flip through it</span></div>
       </button>
 
       <button class="card wide rv" data-cat="landing social" data-open="livefit">
@@ -202,20 +233,8 @@ footer{padding:50px 0 30px}
         <div class="meta"><div><h3>LiveFit meals</h3><p>Hero and "how it works" section for a meal delivery service: bold headline, four simple steps and a clear call to action.</p><div class="tags"><span>Web hero</span><span>Food</span><span>Conversion</span></div></div><span class="open">↗</span></div>
       </button>
 
-      <button class="card third rv" data-cat="social" data-open="zilli">
-        <div class="frame sq"><img src="design/zilli-jupiter-chair.jpg" alt="Zilli Furniture social ad for the Jupiter dining chair" loading="lazy"></div>
-        <div class="meta"><div><h3>Zilli Furniture</h3><p>Problem-first product ad: lead with the pain, show the solution.</p><div class="tags"><span>Social ad</span><span>Furniture</span></div></div><span class="open">↗</span></div>
-      </button>
 
-      <button class="card third rv" data-cat="social" data-open="glickman">
-        <div class="frame sq"><img src="design/glickman-renovations.jpg" alt="Glickman renovations social ad" loading="lazy"></div>
-        <div class="meta"><div><h3>Glickman</h3><p>Renovation ad with strong brand colours and one clear call to action.</p><div class="tags"><span>Social ad</span><span>Home</span></div></div><span class="open">↗</span></div>
-      </button>
 
-      <button class="card third rv" data-cat="social" data-open="nxl">
-        <div class="frame sq"><img src="design/nxl-world-cup.jpg" alt="NXL World Cup paintball social post" loading="lazy"></div>
-        <div class="meta"><div><h3>NXL World Cup</h3><p>High-energy event post built around action photography and big type.</p><div class="tags"><span>Social post</span><span>Sport</span></div></div><span class="open">↗</span></div>
-      </button>
     </div>
   </section>
 
@@ -260,7 +279,7 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('.pill');if(
 
 /* brochure: a deck of pages that keeps rotating */
 {const sp=$('#spread'),N=12,src=k=>`design/yougolf-${String(k+1).padStart(2,'0')}.jpg`;
-  sp.innerHTML=Array.from({length:N},(_,k)=>`<img src="${src(k)}" alt="" ${k>3?'loading="lazy"':''} decoding="async">`).join('')+`<span class="sp-dots">${'<i></i>'.repeat(N)}</span>`;
+  sp.innerHTML=Array.from({length:N},(_,k)=>`<img src="${src(k)}" alt="" decoding="async">`).join('')+`<span class="sp-dots">${'<i></i>'.repeat(N)}</span>`;
   const im=[...sp.querySelectorAll('img')],dots=[...sp.querySelectorAll('.sp-dots i')];let c=0,hold=false;
   const set=()=>{im.forEach((el,k)=>{const d=(k-c+N)%N;el.className=d===0?'pc':d===1?'pr':d===N-1?'pl':d===N-2?'po':''});dots.forEach((d,k)=>d.classList.toggle('on',k===c))};
   set();const card=sp.closest('.card');card.addEventListener('pointerenter',()=>hold=true);card.addEventListener('pointerleave',()=>hold=false);
@@ -282,11 +301,11 @@ const P={
   skin:{t:'Skin Reveal',s:'Christmas landing page',pages:['design/skin-reveal-landing.jpg'],tall:true},
   golf:{t:'YouGolf Tours',s:'12-page brochure',pages:Array.from({length:12},(_,i)=>`design/yougolf-${String(i+1).padStart(2,'0')}.jpg`)},
   livefit:{t:'LiveFit meals',s:'Web hero',pages:['design/livefit-meals-hero.jpg']},
-  zilli:{t:'Zilli Furniture',s:'Social ad',pages:['design/zilli-jupiter-chair.jpg','design/glickman-renovations.jpg','design/nxl-world-cup.jpg']},
-  glickman:{t:'Glickman',s:'Social ad',pages:['design/glickman-renovations.jpg','design/nxl-world-cup.jpg','design/zilli-jupiter-chair.jpg']},
-  nxl:{t:'NXL World Cup',s:'Social post',pages:['design/nxl-world-cup.jpg','design/zilli-jupiter-chair.jpg','design/glickman-renovations.jpg']}
+  zilli:{t:'Product ad',s:'Social ad',pages:['design/zilli-jupiter-chair.jpg','design/glickman-renovations.jpg','design/nxl-world-cup.jpg']},
+  glickman:{t:'Renovation ad',s:'Social ad',pages:['design/glickman-renovations.jpg','design/nxl-world-cup.jpg','design/zilli-jupiter-chair.jpg']},
+  nxl:{t:'Event post',s:'Social post',pages:['design/nxl-world-cup.jpg','design/zilli-jupiter-chair.jpg','design/glickman-renovations.jpg']}
 };
-const SOC={'design/zilli-jupiter-chair.jpg':['Zilli Furniture','Social ad'],'design/glickman-renovations.jpg':['Glickman','Social ad'],'design/nxl-world-cup.jpg':['NXL World Cup','Social post']};
+const SOC={'design/zilli-jupiter-chair.jpg':['Product ad','Social ad'],'design/glickman-renovations.jpg':['Renovation ad','Social ad'],'design/nxl-world-cup.jpg':['Event post','Social post']};
 const vw=$('#vw'),stage=$('#vwStage'),img=$('#vwImg'),nav=$('#vwNav'),th=$('#vwThumbs');let cur=null,i=0,lastFocus=null;
 function show(k){i=(k+cur.pages.length)%cur.pages.length;const src=cur.pages[i];img.src=src;img.alt=cur.t+(cur.pages.length>1?` page ${i+1}`:'');
   const soc=SOC[src];$('#vwT').textContent=soc&&cur.s.startsWith('Social')?soc[0]:cur.t;$('#vwS').textContent=soc&&cur.s.startsWith('Social')?soc[1]:cur.s;
