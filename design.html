@@ -67,7 +67,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .card[hidden]{display:none}
 .frame{position:relative;overflow:hidden;background:var(--soft)}
 .frame.tall{aspect-ratio:4/3.1}
-.frame.tall img{position:absolute;left:0;top:0;width:100%;will-change:transform;transform:translateY(0)}
+.frame.tall img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform;transform:translateY(0)}
 .frame.sq{aspect-ratio:1}
 .frame.sq img,.frame.wd img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ease)}
 .frame.wd{aspect-ratio:16/9}
@@ -79,13 +79,19 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 /* brochure spread */
 .spread{position:relative;aspect-ratio:16/8.4;background:radial-gradient(circle at 30% 20%,#f1e6c9,#e7dbbd);display:grid;place-items:center;overflow:hidden}
 :root[data-theme="dark"] .spread{background:radial-gradient(circle at 30% 20%,#2b2530,#1c1820)}
-.spread img{position:absolute;width:46%;border-radius:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);transition:transform .9s var(--ease)}
-.spread img:nth-child(1){transform:translate(-62%,4%) rotate(-6deg)}
-.spread img:nth-child(2){transform:translate(0,-2%) rotate(1deg);z-index:2}
-.spread img:nth-child(3){transform:translate(62%,5%) rotate(7deg)}
-.card:hover .spread img:nth-child(1){transform:translate(-78%,2%) rotate(-10deg)}
-.card:hover .spread img:nth-child(3){transform:translate(78%,3%) rotate(11deg)}
-.card:hover .spread img:nth-child(2){transform:translate(0,-5%) rotate(0) scale(1.03)}
+.spread img{position:absolute;width:46%;border-radius:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translate(0,14%) rotate(0) scale(.82);z-index:0;
+  transition:transform 1.1s var(--ease),opacity .8s var(--ease),filter 1.1s var(--ease)}
+.spread img.pl{opacity:1;transform:translate(-62%,4%) rotate(-7deg) scale(.92);z-index:1;filter:brightness(.92)}
+.spread img.pc{opacity:1;transform:translate(0,-2%) rotate(0) scale(1);z-index:3}
+.spread img.pr{opacity:1;transform:translate(62%,5%) rotate(7deg) scale(.92);z-index:2;filter:brightness(.92)}
+.spread img.po{opacity:0;transform:translate(-120%,10%) rotate(-14deg) scale(.8);z-index:0}
+.card:hover .spread img.pl{transform:translate(-76%,2%) rotate(-11deg) scale(.92)}
+.card:hover .spread img.pr{transform:translate(76%,3%) rotate(11deg) scale(.92)}
+.card:hover .spread img.pc{transform:translate(0,-5%) rotate(0) scale(1.04)}
+.sp-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;z-index:5}
+.sp-dots i{width:6px;height:6px;border-radius:99px;background:rgba(11,11,11,.25);transition:width .5s var(--ease),background .5s}
+.sp-dots i.on{width:22px;background:var(--black)}
+:root[data-theme="dark"] .sp-dots i{background:rgba(255,248,231,.25)}:root[data-theme="dark"] .sp-dots i.on{background:var(--cream)}
 .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 22px 22px;flex:1}
 .meta h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .meta p{color:var(--muted);font-size:15px;margin-top:6px;max-width:52ch}
@@ -159,8 +165,8 @@ footer{padding:50px 0 30px}
         <h1>Design <span>work<i class="dot"></i></span></h1>
       </div>
       <div>
-        <p>Brand identities, landing pages, brochures and social ads. Designed to look good and do a job: sell, book, or get someone to stop scrolling.</p>
-        <div class="counts"><span><b>1</b>brand identity</span><span><b>2</b>landing pages</span><span><b>1</b>brochure</span><span><b>3</b>social ads</span></div>
+        <p>A selection of brand identities, landing pages, brochures and social ads. Designed to look good and do a job: sell, book, or get someone to stop scrolling.</p>
+        <div class="counts"><span>Branding</span><span>Landing pages</span><span>Brochures &amp; print</span><span>Social ads</span><span>Web design</span></div>
       </div>
     </div>
   </section>
@@ -176,18 +182,18 @@ footer{padding:50px 0 30px}
 
     <div class="grid" id="grid">
       <button class="card rv" data-cat="branding" data-open="mini">
-        <div class="frame tall"><img src="design/mini-miracles-branding.jpg" alt="Mini Miracles &amp; Beyond brand identity board" loading="lazy"><span class="hint">hover to scroll ↓</span></div>
+        <div class="frame tall"><img src="design/mini-miracles-branding.jpg" alt="Mini Miracles &amp; Beyond brand identity board" width="1100" height="7776" decoding="async"><span class="hint">hover to scroll ↓</span></div>
         <div class="meta"><div><h3>Mini Miracles &amp; Beyond</h3><p>Full brand identity for a learning academy: logo, colour palette, typography, mood board, patterns and stationery.</p><div class="tags"><span>Branding</span><span>Logo</span><span>Brand guidelines</span></div></div><span class="open">↗</span></div>
       </button>
 
       <button class="card rv" data-cat="landing" data-open="skin">
         <div class="bbar"><span><i></i><i></i><i></i></span><span>Christmas landing page</span></div>
-        <div class="frame tall"><img src="design/skin-reveal-landing.jpg" alt="Skin Reveal Christmas landing page design" loading="lazy"><span class="hint">hover to scroll ↓</span></div>
+        <div class="frame tall"><img src="design/skin-reveal-landing.jpg" alt="Skin Reveal Christmas landing page design" width="1100" height="4988" decoding="async"><span class="hint">hover to scroll ↓</span></div>
         <div class="meta"><div><h3>Skin Reveal</h3><p>Seasonal landing page for a skin clinic: three gift packages, clear pricing and a simple path to buy a voucher.</p><div class="tags"><span>Landing page</span><span>Conversion</span><span>Beauty</span></div></div><span class="open">↗</span></div>
       </button>
 
       <button class="card wide rv" data-cat="print" data-open="golf">
-        <div class="spread"><img src="design/yougolf-02.jpg" alt="" loading="lazy"><img src="design/yougolf-01.jpg" alt="YouGolf Tours brochure cover" loading="lazy"><img src="design/yougolf-04.jpg" alt="" loading="lazy"></div>
+        <div class="spread" id="spread" role="img" aria-label="YouGolf Tours brochure pages, rotating"></div>
         <div class="meta"><div><h3>YouGolf Tours brochure</h3><p>A 12-page luxury golf travel brochure in French: destinations, resorts and experiences laid out with calm, premium typography. Click to flip through every page.</p><div class="tags"><span>Print</span><span>Brochure</span><span>12 pages</span><span>Travel</span></div></div><span class="open">↗</span></div>
       </button>
 
@@ -249,9 +255,16 @@ $$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(e=>e.clas
 
 /* filters */
 const cards=$$('.card');
-$$('.pill').forEach(p=>{const f=p.dataset.f,n=f==='all'?cards.length:cards.filter(c=>c.dataset.cat.split(' ').includes(f)).length;p.insertAdjacentHTML('beforeend',`<span class="n">${n}</span>`)});
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;$$('.pill').forEach(p=>p.classList.toggle('on',p===b));
   const f=b.dataset.f;cards.forEach(c=>{c.hidden=!(f==='all'||c.dataset.cat.split(' ').includes(f));c.classList.add('in')})});
+
+/* brochure: a deck of pages that keeps rotating */
+{const sp=$('#spread'),N=12,src=k=>`design/yougolf-${String(k+1).padStart(2,'0')}.jpg`;
+  sp.innerHTML=Array.from({length:N},(_,k)=>`<img src="${src(k)}" alt="" ${k>3?'loading="lazy"':''} decoding="async">`).join('')+`<span class="sp-dots">${'<i></i>'.repeat(N)}</span>`;
+  const im=[...sp.querySelectorAll('img')],dots=[...sp.querySelectorAll('.sp-dots i')];let c=0,hold=false;
+  const set=()=>{im.forEach((el,k)=>{const d=(k-c+N)%N;el.className=d===0?'pc':d===1?'pr':d===N-1?'pl':d===N-2?'po':''});dots.forEach((d,k)=>d.classList.toggle('on',k===c))};
+  set();const card=sp.closest('.card');card.addEventListener('pointerenter',()=>hold=true);card.addEventListener('pointerleave',()=>hold=false);
+  if(!reduced)setInterval(()=>{if(hold||document.hidden)return;c=(c+1)%N;set()},2600)}
 
 /* tall designs scroll inside their frame on hover (and with the page on touch screens) */
 const fine=matchMedia('(pointer: fine)').matches;
