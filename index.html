@@ -342,6 +342,34 @@ kbd{font-family:var(--fm);background:rgba(255,255,255,.15);padding:1px 7px;borde
 .jobs .platforms span{font-family:var(--fh);font-weight:700;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform .4s var(--ease),background .3s}
 .jobs .platforms span:hover{transform:translateY(-4px) rotate(-3deg);background:var(--blue);color:var(--black)}
 
+/* AI World highlight */
+.aiw-sec{padding:20px 0 40px}
+.aiw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:#0d0b0f;color:#FFF8E7;border-radius:var(--r);padding:clamp(28px,4.5vw,60px);position:relative;overflow:hidden;isolation:isolate;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.aiw:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 0%,rgba(217,188,214,.22),transparent 45%),radial-gradient(circle at 100% 100%,rgba(56,182,255,.18),transparent 45%);transition:opacity .6s}
+.aiw:after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,248,231,.08) 1px,transparent 1px);background-size:24px 24px}
+.aiw:hover{transform:translateY(-6px);box-shadow:0 50px 80px -40px rgba(0,0,0,.6)}
+.aiw-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:13px;color:var(--lav);border:1px solid rgba(217,188,214,.35);padding:6px 12px;border-radius:99px}
+.aiw-badge i{width:8px;height:8px;border-radius:50%;background:var(--lav);box-shadow:0 0 10px var(--lav);animation:ping2 1.6s infinite}
+.aiw h2{font-size:clamp(40px,5.4vw,84px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:18px 0 16px}
+.aiw h2 span{background:linear-gradient(90deg,var(--lav),#f3e3f1 50%,var(--lav2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.aiw p{opacity:.75;max-width:520px;font-size:17px}
+.aiw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.aiw-chips span{font-family:var(--fm);font-size:12.5px;padding:5px 11px;border-radius:8px;background:rgba(217,188,214,.1);border:1px solid rgba(217,188,214,.25);color:var(--lav)}
+.aiw-go{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--lav);color:var(--black);font-weight:700;padding:12px 12px 12px 22px;border-radius:999px}
+.aiw-go b{width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--cream);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.aiw:hover .aiw-go b{transform:rotate(45deg)}
+.aiw-term{background:#141116;border:1px solid rgba(255,248,231,.12);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.aiw-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,248,231,.08);font-family:var(--fm);font-size:12px;color:rgba(255,248,231,.45)}
+.aiw-bar i{width:10px;height:10px;border-radius:50%;background:#ff6058}.aiw-bar i:nth-child(2){background:#ffbd2e}.aiw-bar i:nth-child(3){background:#28c840}
+.aiw-bar span{margin-left:8px}
+.aiw-body{padding:16px;font-family:var(--fm);font-size:13.5px;line-height:1.85;min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere}
+.aiw-body .c1{color:var(--lav)}.aiw-body .c2{color:rgba(255,248,231,.4)}.aiw-body .c3{color:#7ee787}
+.links a.ai-link{background:var(--black);color:var(--cream)}
+.links a.ai-link:hover{background:var(--blue);color:var(--black)}
+:root[data-theme="dark"] .links a.ai-link{background:var(--lav);color:var(--black)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .links a.ai-link{background:var(--lav);color:var(--black)}}
+@media (max-width:980px){.aiw{grid-template-columns:minmax(0,1fr);gap:26px}.aiw-body{min-height:190px;font-size:12.5px}}
+
 /* testimonials reveal */
 .vr{height:220vh}
 .vr-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
@@ -573,7 +601,8 @@ footer{padding:80px 0 30px}
       <a href="#services"><span class="roll" data-r>Services</span></a>
       <a href="#work"><span class="roll" data-r>Work</span></a>
       <a href="case-studies.html"><span class="roll" data-r>Case studies</span></a>
-      <a href="ai-world.html"><span class="roll" data-r>AI World</span></a>
+      <a href="design.html"><span class="roll" data-r>Design</span></a>
+      <a href="ai-world.html" class="ai-link"><span class="roll" data-r>AI World</span></a>
       <a href="#experience"><span class="roll" data-r>Experience</span></a>
       <a href="#contact"><span class="roll" data-r>Contact</span></a>
     </nav>
@@ -585,7 +614,7 @@ footer{padding:80px 0 30px}
   </div>
 </header>
 <nav id="mobileMenu">
-  <a href="#testimonials">Testimonials</a><a href="#services">Services</a><a href="#work">Work</a><a href="case-studies.html">Case studies</a><a href="ai-world.html">AI World</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  <a href="#testimonials">Testimonials</a><a href="#services">Services</a><a href="#work">Work</a><a href="case-studies.html">Case studies</a><a href="design.html">Design</a><a href="ai-world.html">AI World ✦</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="top">
@@ -626,6 +655,25 @@ footer{padding:80px 0 30px}
       <p class="fill">Fast sites. Stores that sell. Designs people remember.</p>
       <p class="fill">SEO and automation built in, so your website keeps working after launch day.</p>
       <p class="fill">That's how I build<span class="da"></span></p>
+    </div>
+  </section>
+
+  <!-- AI WORLD HIGHLIGHT -->
+  <section class="aiw-sec">
+    <div class="wrap">
+      <a class="aiw rv" href="ai-world.html" data-cursor="Enter ↗">
+        <div class="aiw-l">
+          <span class="aiw-badge"><i></i>New · AI World</span>
+          <h2>I build websites <span>with AI</span> now.</h2>
+          <p>Claude Code, Codex and Manus AI in a Next.js, Vercel and Railway workflow. Fast, secure, and you can edit your site with a sentence.</p>
+          <div class="aiw-chips"><span>Claude Code</span><span>Codex</span><span>Manus AI</span><span>Next.js</span><span>Vercel</span><span>Railway</span></div>
+          <span class="aiw-go">Enter AI World <b>↗</b></span>
+        </div>
+        <div class="aiw-r" aria-hidden="true">
+          <div class="aiw-term"><div class="aiw-bar"><i></i><i></i><i></i><span>claude — ~/your-site</span></div>
+            <div class="aiw-body" id="aiwBody"></div></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -737,7 +785,8 @@ footer{padding:80px 0 30px}
   <section class="sec" id="work">
     <div class="wrap">
       <span class="kicker">04 — Selected work</span>
-      <div class="sec-head"><h2 class="h-xl split">Sites I've built<span class="da"></span></h2></div>
+      <div class="sec-head"><h2 class="h-xl split">Sites I've built<span class="da"></span></h2>
+        <a class="btn mag rv" href="design.html"><span class="roll" data-r>Design work</span><span class="ic"><i>↗</i><i>↗</i></span></a></div>
       <div class="filters rv" id="filters">
         <button class="pill on" data-f="all">All</button>
         <button class="pill" data-f="wordpress">WordPress</button>
@@ -1290,6 +1339,15 @@ function marquees(){
       t.el.style.transform=`translate3d(${t.x}px,0,0) skewX(${Math.max(-12,Math.min(12,-vel*.6))}deg)`});
     requestAnimationFrame(f)})();
 }
+
+/* ---------- AI World highlight terminal ---------- */
+(function(){const b=$('#aiwBody');if(!b)return;const L=[['<span class="c1">❯</span> ','claude "build my site from brief.md"'],['<span class="c2">● reading brief.md · references/</span>',''],['<span class="c1">● plan</span> 6 pages · CMS · contact form',''],['  ✎ app/page.tsx  ✎ components/Hero.tsx',''],['<span class="c2">● build</span> <span class="c3">✓ passed · security ✓</span>',''],['<span class="c3">✓ live on Vercel · yourdomain.com</span>','']];
+  const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  if(reduced){b.innerHTML=L.map(l=>l[0]+e(l[1])).join('\n');return}
+  const sl=ms=>new Promise(r=>setTimeout(r,ms));let run=false;
+  async function play(){run=true;while(true){b.innerHTML='';for(const [p,t] of L){const d=document.createElement('div');d.innerHTML=p;b.appendChild(d);
+    if(t){let s='';for(const ch of t){s+=ch;d.innerHTML=p+e(s);await sl(32)}await sl(300)}else await sl(500)}await sl(3500)}}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){o.disconnect();play()}},{threshold:.3}).observe(b)})();
 
 intro();scrollFx();traveller();cursor();magnets();physics();marquees();
 addEventListener('load',()=>hasG&&ScrollTrigger.refresh());
